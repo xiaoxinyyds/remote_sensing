@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "protocol_id": "oatf_m2_m3_pilot_4train1val_v1",
+  "scope": "development single-holdout, all methodology M2/M3 settings once",
+  "suites": {
+    "m2": [
+      "configs/pilot/m2_00_teacher_clean.json",
+      "configs/pilot/m2_01_random_training.json",
+      "configs/pilot/m2_02_block_training.json",
+      "configs/pilot/m2_03_mixed_training.json",
+      "configs/pilot/m2_04_simple_gate.json",
+      "configs/pilot/m2_05_gap_gate.json",
+      "configs/pilot/m2_06_gap_gate_kd.json",
+      "configs/pilot/m2_07_simple_gate_kd.json"
+    ],
+    "m3": [
+      "configs/pilot/m3_01_s2.json",
+      "configs/pilot/m3_02_s1a.json",
+      "configs/pilot/m3_03_s1d.json",
+      "configs/pilot/m3_04_s1a_s1d.json",
+      "configs/pilot/m3_05_s2_s1a.json",
+      "configs/pilot/m3_06_s2_s1d.json",
+      "configs/pilot/m3_07_s2_s1a_s1d.json",
+      "configs/pilot/m3_08_orbit_embedding.json",
+      "configs/pilot/m3_09_prototype.json"
+    ]
+  },
+  "experiments": [
+    {
+      "experiment": "m2_00_teacher_clean",
+      "suite": "m2",
+      "title_zh": "正常输入基座，同时作为KD老师",
+      "config": "configs/pilot/m2_00_teacher_clean.json"
+    },
+    {
+      "experiment": "m2_01_random_training",
+      "suite": "m2",
+      "title_zh": "随机删观测训练：删除数量与连续缺测配对",
+      "config": "configs/pilot/m2_01_random_training.json"
+    },
+    {
+      "experiment": "m2_02_block_training",
+      "suite": "m2",
+      "title_zh": "连续删观测训练：与随机训练保持相同保留数量",
+      "config": "configs/pilot/m2_02_block_training.json"
+    },
+    {
+      "experiment": "m2_03_mixed_training",
+      "suite": "m2",
+      "title_zh": "随机加连续缺测训练，无新增门控",
+      "config": "configs/pilot/m2_03_mixed_training.json"
+    },
+    {
+      "experiment": "m2_04_simple_gate",
+      "suite": "m2",
+      "title_zh": "普通门控，不输入缺口统计",
+      "config": "configs/pilot/m2_04_simple_gate.json"
+    },
+    {
+      "experiment": "m2_05_gap_gate",
+      "suite": "m2",
+      "title_zh": "缺口门控，无KD",
+      "config": "configs/pilot/m2_05_gap_gate.json"
+    },
+    {
+      "experiment": "m2_06_gap_gate_kd",
+      "suite": "m2",
+      "title_zh": "完整缺口门控加KD",
+      "config": "configs/pilot/m2_06_gap_gate_kd.json"
+    },
+    {
+      "experiment": "m2_07_simple_gate_kd",
+      "suite": "m2",
+      "title_zh": "同样KD和训练，去掉缺口统计的严格对照",
+      "config": "configs/pilot/m2_07_simple_gate_kd.json"
+    },
+    {
+      "experiment": "m3_01_s2",
+      "suite": "m3",
+      "title_zh": "仅光学",
+      "config": "configs/pilot/m3_01_s2.json"
+    },
+    {
+      "experiment": "m3_02_s1a",
+      "suite": "m3",
+      "title_zh": "仅升轨",
+      "config": "configs/pilot/m3_02_s1a.json"
+    },
+    {
+      "experiment": "m3_03_s1d",
+      "suite": "m3",
+      "title_zh": "仅降轨",
+      "config": "configs/pilot/m3_03_s1d.json"
+    },
+    {
+      "experiment": "m3_04_s1a_s1d",
+      "suite": "m3",
+      "title_zh": "双轨雷达",
+      "config": "configs/pilot/m3_04_s1a_s1d.json"
+    },
+    {
+      "experiment": "m3_05_s2_s1a",
+      "suite": "m3",
+      "title_zh": "光学加升轨",
+      "config": "configs/pilot/m3_05_s2_s1a.json"
+    },
+    {
+      "experiment": "m3_06_s2_s1d",
+      "suite": "m3",
+      "title_zh": "光学加降轨",
+      "config": "configs/pilot/m3_06_s2_s1d.json"
+    },
+    {
+      "experiment": "m3_07_s2_s1a_s1d",
+      "suite": "m3",
+      "title_zh": "光学加双轨，无新增轨道标识",
+      "config": "configs/pilot/m3_07_s2_s1a_s1d.json"
+    },
+    {
+      "experiment": "m3_08_orbit_embedding",
+      "suite": "m3",
+      "title_zh": "三模态加显式轨道标识",
+      "config": "configs/pilot/m3_08_orbit_embedding.json"
+    },
+    {
+      "experiment": "m3_09_prototype",
+      "suite": "m3",
+      "title_zh": "三模态轨道标识加类别代表特征约束",
+      "config": "configs/pilot/m3_09_prototype.json"
+    }
+  ],
+  "source_document": "OATF_Net_SAR_Optical_Implementation_Pipeline.md sections8/9/10 only; baseline plan not used"
+}

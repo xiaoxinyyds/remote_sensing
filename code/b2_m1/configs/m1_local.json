@@ -1,0 +1,42 @@
+{
+  "purpose": "development_smoke_not_a_formal_100_epoch_or_five_fold_result",
+  "model": {
+    "variant": "m1",
+    "encoder_widths": [16, 16, 32, 32],
+    "decoder_widths": [16, 16, 16, 32],
+    "n_head": 4,
+    "d_model": 64,
+    "d_k": 4,
+    "num_classes": 19,
+    "frame_chunk_size": 8,
+    "checkpoint_spatial": true,
+    "temporal_dropout": 0.2,
+    "attention_dropout": 0.1,
+    "anchor_count": 12,
+    "time_window": [0, 460],
+    "pixel_chunk_size": 64,
+    "time_bias_hidden": 16,
+    "alignment_dropout": 0.0,
+    "padding_mode": "reflect"
+  },
+  "training": {
+    "batch_size": 4,
+    "lr": 0.001,
+    "betas": [0.9, 0.999],
+    "epsilon": 1e-8,
+    "weight_decay": 0.0,
+    "amp": true,
+    "seed": 1,
+    "num_workers": 0,
+    "default_steps": 6,
+    "max_attempts_per_update": 12
+  },
+  "data": {
+    "dataset_root": "E:/remote_sensing/datasets/PASTIS-R",
+    "protocol_path": "configs/protocol_v1_1.json",
+    "normalization_dir": "outputs/protocol_v1_1/normalization",
+    "default_crop_size": 64,
+    "temporal_sampling": "all_original_observations",
+    "split": "train"
+  }
+}

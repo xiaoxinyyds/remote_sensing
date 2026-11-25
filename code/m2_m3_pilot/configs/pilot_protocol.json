@@ -1,0 +1,115 @@
+{
+  "data": {
+    "name": "PASTIS-R",
+    "metadata_sha256": "be94205b3bfbdb439b26fb2fd68705691fbfc308901807bf474018eda0e0c748",
+    "expected_patch_count": 2433,
+    "modalities": [
+      "S2",
+      "S1A",
+      "S1D"
+    ],
+    "channels": {
+      "S2": 10,
+      "S1A": 3,
+      "S1D": 3
+    },
+    "reference_date": "2018-09-01",
+    "spatial_size": 128,
+    "temporal_sampling": "all_original_observations",
+    "date_order": "stable_sort_dates_and_frames_together_keep_duplicates",
+    "interpolation": "none",
+    "cache_arrays": false,
+    "channel_transform": "none_keep_all_stored_channels"
+  },
+  "labels": {
+    "semantic_layer": 0,
+    "valid_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "background_id": 0,
+    "raw_void_id": 19,
+    "ignore_index": -100,
+    "num_classes": 19
+  },
+  "normalization": {
+    "method": "train_only_population",
+    "weighting": "each_original_pixel_in_each_timestep_equal_per_channel",
+    "ddof": 0,
+    "accumulator_dtype": "float64",
+    "fit_before_synthetic_missingness": true,
+    "use_official_norm_files": false,
+    "minimum_std": 1e-08,
+    "nonfinite_policy": "raise"
+  },
+  "batching": {
+    "image_dtype": "float32",
+    "date_dtype": "int64_days",
+    "label_dtype": "int64",
+    "image_pad_value": 0.0,
+    "date_pad_value": 0,
+    "valid_mask_true_means": "real_sequence_position",
+    "attention_key_padding_mask": "logical_not_valid_mask",
+    "cloud_mask": "not_available_do_not_invent",
+    "modalities_order": [
+      "S2",
+      "S1A",
+      "S1D"
+    ]
+  },
+  "protocol_id": "oatf_m2_m3_pilot_4train1val_v1",
+  "created_date": "2026-11-16",
+  "pilot_split": {
+    "train": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "val": [
+      4
+    ]
+  },
+  "scope": "single-holdout development validation; no final test or five-fold result",
+  "training": {
+    "batch_size": 4,
+    "shuffle": true,
+    "drop_last": false,
+    "seed": 1,
+    "epochs": 100,
+    "early_stopping": {
+      "min_epochs": 40,
+      "patience": 15,
+      "min_delta": 0.0
+    },
+    "validation_shuffle": false,
+    "validation_drop_last": false,
+    "normalization_scope": "training_groups_only"
+  },
+  "evaluation": {
+    "scope": "validation_development_only",
+    "formal_five_fold_result": false,
+    "num_classes": 19,
+    "filter": "ground_truth_ignore_-100",
+    "confusion_matrix": "rows_GT_columns_prediction",
+    "checkpoint_tie": "earliest",
+    "fixed_missing_seed": 1
+  }
+}

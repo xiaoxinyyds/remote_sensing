@@ -1,0 +1,15 @@
+{
+  "dataset": "Original PASTIS v1.0 (Zenodo record 5012942)",
+  "model": "U-TAE",
+  "input": "Sentinel-2 only",
+  "target": "semantic",
+  "batch_size": 4,
+  "epochs_per_fold": 100,
+  "folds": [1, 2, 3, 4, 5],
+  "learning_rate": 0.001,
+  "seed": 1,
+  "num_workers": 0,
+  "cache": false,
+  "official_repository_commit": "987874e27a98bb399277f2d55eb010744d26f881",
+  "target_gpu": "NVIDIA RTX A4000 (sm_86, 16 GiB)"
+}

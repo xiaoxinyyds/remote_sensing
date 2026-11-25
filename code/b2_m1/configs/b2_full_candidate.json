@@ -1,0 +1,46 @@
+{
+  "purpose": "formal_single_fold_B2_baseline_candidate_protocol_v1_1_native_128",
+  "model": {
+    "variant": "b2",
+    "encoder_widths": [64, 64, 64, 128],
+    "decoder_widths": [32, 32, 64, 128],
+    "n_head": 16,
+    "d_model": 256,
+    "d_k": 4,
+    "num_classes": 19,
+    "frame_chunk_size": 8,
+    "checkpoint_spatial": true,
+    "temporal_dropout": 0.2,
+    "attention_dropout": 0.1,
+    "anchor_count": 12,
+    "time_window": [0, 460],
+    "pixel_chunk_size": 64,
+    "time_bias_hidden": 16,
+    "alignment_dropout": 0.0,
+    "padding_mode": "reflect"
+  },
+  "training": {
+    "epochs": 100,
+    "batch_size": 4,
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "betas": [0.9, 0.999],
+    "epsilon": 1e-8,
+    "weight_decay": 0.0,
+    "scheduler": "none",
+    "gradient_accumulation_steps": 1,
+    "amp": true,
+    "seed": 1,
+    "num_workers": 2
+  },
+  "data": {
+    "dataset_root": "E:/remote_sensing/datasets/PASTIS-R",
+    "protocol_path": "configs/protocol_v1_1.json",
+    "normalization_dir": "outputs/protocol_v1_1/normalization",
+    "spatial_size": 128,
+    "crop_size": 128,
+    "crop_mode": "none_full_native_patch",
+    "temporal_sampling": "all_original_observations",
+    "split": "train"
+  }
+}

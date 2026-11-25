@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "protocol_fingerprint": "abc8dd8d084c80954e6d2e88f8a7fa0bef5d5f06d2eaf7c18ae1e60046853663",
+  "metadata_sha256": "be94205b3bfbdb439b26fb2fd68705691fbfc308901807bf474018eda0e0c748",
+  "fold_counts": [
+    {
+      "experiment_fold": 1,
+      "train": 1455,
+      "val": 482,
+      "test": 496
+    },
+    {
+      "experiment_fold": 2,
+      "train": 1450,
+      "val": 496,
+      "test": 487
+    },
+    {
+      "experiment_fold": 3,
+      "train": 1452,
+      "val": 487,
+      "test": 494
+    },
+    {
+      "experiment_fold": 4,
+      "train": 1465,
+      "val": 494,
+      "test": 474
+    },
+    {
+      "experiment_fold": 5,
+      "train": 1477,
+      "val": 474,
+      "test": 482
+    }
+  ]
+}

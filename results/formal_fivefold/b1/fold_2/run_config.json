@@ -1,0 +1,131 @@
+{
+  "config": {
+    "experiment_id": "B1-late",
+    "description": "Three independent U-TAE-style branches; temporal aggregation before spatial feature concatenation. Adapted baseline, not a claim of exact original-paper reproduction.",
+    "protocol_path": "configs/protocol_v1_1.json",
+    "normalization_dir": "outputs/protocol_v1_1/normalization",
+    "model": {
+      "encoder_widths": [
+        64,
+        64,
+        64,
+        128
+      ],
+      "decoder_widths": [
+        32,
+        32,
+        64,
+        128
+      ],
+      "n_head": 16,
+      "d_model": 256,
+      "d_k": 4,
+      "num_classes": 19,
+      "frame_chunk_size": 8,
+      "checkpoint_spatial": true,
+      "temporal_dropout": 0.2,
+      "attention_dropout": 0.1,
+      "padding_mode": "reflect"
+    },
+    "training": {
+      "epochs": 100,
+      "batch_size": 4,
+      "lr": 0.001,
+      "seed": 1,
+      "num_workers": 2,
+      "amp": true
+    },
+    "scope": {
+      "train_b0": false,
+      "modalities": [
+        "S2",
+        "S1A",
+        "S1D"
+      ],
+      "missing_training": "none",
+      "initialization": "from_scratch",
+      "auxiliary_loss": false,
+      "gap_gate": false,
+      "time_alignment": false,
+      "orbit_complement": false
+    }
+  },
+  "run_identity": {
+    "baseline": "B1-late",
+    "model": {
+      "encoder_widths": [
+        64,
+        64,
+        64,
+        128
+      ],
+      "decoder_widths": [
+        32,
+        32,
+        64,
+        128
+      ],
+      "n_head": 16,
+      "d_model": 256,
+      "d_k": 4,
+      "num_classes": 19,
+      "frame_chunk_size": 8,
+      "checkpoint_spatial": true,
+      "temporal_dropout": 0.2,
+      "attention_dropout": 0.1,
+      "padding_mode": "reflect"
+    },
+    "training": {
+      "epochs": 100,
+      "batch_size": 4,
+      "lr": 0.001,
+      "seed": 1,
+      "amp": true
+    },
+    "effective_epochs": 100,
+    "effective_amp": true,
+    "max_train_batches": null,
+    "max_val_batches": null,
+    "smoke_run": false,
+    "experiment_fold": 2,
+    "protocol_fingerprint": "942959aa373d51347f271e63a85176e02cd4cc0771e0851d693f0a184679ed5e",
+    "metadata_sha256": "be94205b3bfbdb439b26fb2fd68705691fbfc308901807bf474018eda0e0c748",
+    "normalization_sha256": "fe2cbe0c0e189e981f7172589678cbeffb74173c75414725ed34cf403a5239ed",
+    "split_ids_sha256": {
+      "train": "ffd6125acd97c5f798d6e4c83d2876557c2044e9d7e836209b4caf6009a3ef25",
+      "val": "7388fb9f1816da82906cfdfef5f372e9c7271ca69e9be654c632d8cedba4d9c4",
+      "test": "7540479560012c599e94c8aa54e42a5e2c15b76e62d43d8a9d3f5ad92f9cdc29"
+    },
+    "implementation_fingerprint": "6a54be10eab4b9f152827420eff8fd5b27ce9c945c88d59337d8b1c7c5047f9c"
+  },
+  "normalization_path": "fold_2.json",
+  "protocol_path": "protocol_v1_1.json",
+  "device": "cuda",
+  "effective_amp": true,
+  "num_workers": 2,
+  "smoke_run": false,
+  "effective_epochs": 100,
+  "resolved_model_config": {
+    "encoder_widths": [
+      64,
+      64,
+      64,
+      128
+    ],
+    "decoder_widths": [
+      32,
+      32,
+      64,
+      128
+    ],
+    "n_head": 16,
+    "d_model": 256,
+    "d_k": 4,
+    "num_classes": 19,
+    "frame_chunk_size": 8,
+    "checkpoint_spatial": true,
+    "temporal_dropout": 0.2,
+    "attention_dropout": 0.1,
+    "padding_mode": "reflect"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "scope": "原始本地归档。此仓库中净化的 JSON 副本与原归档文件格式可能有差异。",
+  "b0": {
+    "archive_filename": "utae_s2_original_b4_results.tar.gz",
+    "archive_sha256": "f21f59778528051b1edb124b291e171037c97248c3a3f46c240590314aaeffb6",
+    "archive_bytes": 58045737,
+    "verified_original_files": 29
+  },
+  "b1": {
+    "archive_filename": "b1_late_results_20261113.tar.gz",
+    "archive_sha256": "fb7b82b79c283b908153e573b4ba291e9350a0ee9a25b82f0c85ca9a6c2bed86",
+    "archive_bytes": 355058040,
+    "verified_original_files": 109
+  },
+  "b2": {
+    "archive_filename": "b2_results_code_analysis_20261115_v2.tar.gz",
+    "archive_sha256": "8b74835a6d41a14b0c5bb0a28c9af6132ddcb19d5f1b9035fcdffefaaf8855fa",
+    "archive_bytes": 276856726,
+    "verified_original_files": 180
+  },
+  "m1": {
+    "archive_filename": "m1_results_code_20261114.tar.gz",
+    "archive_sha256": "aa288d6f6015fb76598ea9124bae90f1f68118885db947d507dd62d4c7294275",
+    "archive_bytes": 275478964,
+    "verified_original_files": 180
+  },
+  "legacy_m2": {
+    "archive_filename": "m2_features_fold1_20261116.tar.gz",
+    "archive_sha256": "0b11faa06c582179105d84efbcc8cc48891f663ac5b7177aacc6fd1bcc6ed1b2",
+    "archive_bytes": 74424849,
+    "verified_original_files": 83
+  },
+  "legacy_m3": {
+    "archive_filename": "m3_shared_fold1_20261116.tar.gz",
+    "archive_sha256": "902bf047ddd5335382ca707a5b3f2d2b8a63f0f4ed3f537b6d6b57838ca1fc73",
+    "archive_bytes": 55024007,
+    "verified_original_files": 87
+  },
+  "fixed_holdout": {
+    "completed_runs": {
+      "m2": 8,
+      "m3": 9
+    },
+    "verified_original_files": 394,
+    "verification": "每个源文件逐文件 SHA-256。校验 M2 模型权重的最佳和末轮轮次，并从混淆矩阵复算指标。"
+  }
+}

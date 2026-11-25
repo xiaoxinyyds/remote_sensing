@@ -1,0 +1,162 @@
+{
+  "format_version": 1,
+  "source_snapshot": "b0_utae_s2",
+  "file_count": 31,
+  "files": [
+    {
+      "path": "code/utae-paps/LICENSE",
+      "bytes": 1087,
+      "sha256": "1448aa45c8a361f99fb8313d1788be709a09e96deb44bc52b3dad163fff41fe2"
+    },
+    {
+      "path": "code/utae-paps/requirements.txt",
+      "bytes": 58,
+      "sha256": "8017a9ae983d33aedc218ea755c74d7cdf1af59bd6d091f30c4440f9091b8200"
+    },
+    {
+      "path": "code/utae-paps/src/backbones/convgru.py",
+      "bytes": 7512,
+      "sha256": "0b293162f043039c39c9aad2e65d7c092476ba0af6f6d7484b70f1d816d9ad36"
+    },
+    {
+      "path": "code/utae-paps/src/backbones/convlstm.py",
+      "bytes": 10824,
+      "sha256": "a85db9a5725960e9606801068038b058adf615fe4825ca4471f06dcfc6cf17d6"
+    },
+    {
+      "path": "code/utae-paps/src/backbones/fpn.py",
+      "bytes": 7441,
+      "sha256": "e02b9b7884dd412c37193152921c758e0ea15bd70b2fdbe60b49614dc49d87ef"
+    },
+    {
+      "path": "code/utae-paps/src/backbones/ltae.py",
+      "bytes": 7695,
+      "sha256": "9e0bf9259701c42c72c422ea9051496942ce448bec3b8d032cec4bb20a2386e0"
+    },
+    {
+      "path": "code/utae-paps/src/backbones/positional_encoding.py",
+      "bytes": 1094,
+      "sha256": "6557f757cb045689d1729ca2deaf741d9866a6e3f03e47eafdbc49241c2dc71e"
+    },
+    {
+      "path": "code/utae-paps/src/backbones/unet3d.py",
+      "bytes": 4442,
+      "sha256": "f1184204fd4e65d0a5eae1f42d738489bf5f1a8bbc51c09cac0678d0c66620cb"
+    },
+    {
+      "path": "code/utae-paps/src/backbones/utae.py",
+      "bytes": 21544,
+      "sha256": "1e3439b715b6bc32697cc46355872bc9acb6435d1197f8bf4dc972f514199245"
+    },
+    {
+      "path": "code/utae-paps/src/dataset.py",
+      "bytes": 13948,
+      "sha256": "4e28edfdebf7c4cb8900b82d56eb24e26c2d0d73b8d47723057d53998805a03d"
+    },
+    {
+      "path": "code/utae-paps/src/learning/metrics.py",
+      "bytes": 2465,
+      "sha256": "aa2a087ff620379e71b6ac29da47592b366cef8f419bf0f23e9951353a68a046"
+    },
+    {
+      "path": "code/utae-paps/src/learning/miou.py",
+      "bytes": 9374,
+      "sha256": "9c44b02386f408320ab8d8e6d6ea93b74c87e63c58a93f3d2d3cb9288888ff07"
+    },
+    {
+      "path": "code/utae-paps/src/learning/weight_init.py",
+      "bytes": 2632,
+      "sha256": "6df2b5731ed059420a90fc476e7337cfa3ff3e387f82c95c89e338336d9287e7"
+    },
+    {
+      "path": "code/utae-paps/src/model_utils.py",
+      "bytes": 5205,
+      "sha256": "0f14af072f40319897bdb523db80c0f8b962c876776ac15765c5800f9f288435"
+    },
+    {
+      "path": "code/utae-paps/src/panoptic/FocalLoss.py",
+      "bytes": 1973,
+      "sha256": "5e9f48b7acac04a3318ec1f96e060135086177cafb18125bc6f0a206235bb579"
+    },
+    {
+      "path": "code/utae-paps/src/panoptic/geom_utils.py",
+      "bytes": 2244,
+      "sha256": "040d4fccec3e7ee882052588384eb04302df1ee996894a0a381498c7cf38bd48"
+    },
+    {
+      "path": "code/utae-paps/src/panoptic/metrics.py",
+      "bytes": 6550,
+      "sha256": "c96d1e71e4cc8594d2603b10bd022ea6e3f8e3f723d242f869f18403d63af2ca"
+    },
+    {
+      "path": "code/utae-paps/src/panoptic/paps.py",
+      "bytes": 15017,
+      "sha256": "487ca4f842c6e7670629f8491e02c271dd2bf39d4286efb8914f6a688cffb1e8"
+    },
+    {
+      "path": "code/utae-paps/src/panoptic/paps_loss.py",
+      "bytes": 7479,
+      "sha256": "e54ba7f26b045bcf99d79efaa10784741ff47adc403857086cc49b2c6fe8d990"
+    },
+    {
+      "path": "code/utae-paps/src/utils.py",
+      "bytes": 2839,
+      "sha256": "b4f18ce7874ebd0bdd0f50e7c330e0b7d0ef0d743e2fd00c7f54444c960f1987"
+    },
+    {
+      "path": "code/utae-paps/test_panoptic.py",
+      "bytes": 4032,
+      "sha256": "5b7bc77c20f5ce5baaf02df170568fff23dffcaeef7239d8143d7417816d4fce"
+    },
+    {
+      "path": "code/utae-paps/test_semantic.py",
+      "bytes": 4475,
+      "sha256": "d019ba91114082d73ef1bb636aaa30546ba40c3a9030369a9290c7127f43e57f"
+    },
+    {
+      "path": "code/utae-paps/train_panoptic.py",
+      "bytes": 17471,
+      "sha256": "948ee0e355494793dd175df53280ab76e1ed701c66615f88cfb6cc9a87a4cb29"
+    },
+    {
+      "path": "code/utae-paps/train_semantic.py",
+      "bytes": 13448,
+      "sha256": "86b7eb811347950e1b6acf3f88395d074cbe1a55675e93ff4454598441cf4fa4"
+    },
+    {
+      "path": "requirements-server.txt",
+      "bytes": 320,
+      "sha256": "2787413391584087e2170bfa02223e86df8775598fd9513b8f5c4c890e812acc"
+    },
+    {
+      "path": "scripts/check_cloud_data.py",
+      "bytes": 13790,
+      "sha256": "b1de080f0411dd7bb888ab3609aed95ce42d4d15976d12ad931fdf05e6d9fc9b"
+    },
+    {
+      "path": "scripts/check_utae_baseline.py",
+      "bytes": 5280,
+      "sha256": "fa0146396989285d2467d81ccfa25e017d22f9a882ce4a033acfe8a2fd2616ef"
+    },
+    {
+      "path": "scripts/run_fold.py",
+      "bytes": 4829,
+      "sha256": "98dc4805d600ebe2502d5cb8719555f5288c1f94b4cfc9c09b3c05826ab8063f"
+    },
+    {
+      "path": "scripts/summarize.py",
+      "bytes": 831,
+      "sha256": "cb6d455e644f6354c4aadcc0b986f01a4f68ad29a048f2c8239c780ed422c831"
+    },
+    {
+      "path": "setup_server.sh",
+      "bytes": 6148,
+      "sha256": "efd46775a30bef261f63725b38e324e1e148a5ecf2c8cf5528a671e48f08b034"
+    },
+    {
+      "path": "training_config.json",
+      "bytes": 416,
+      "sha256": "d300ff8aaff91ad4c55f56e225208dfb8ac524786030821e4c58f5ad0324b8f0"
+    }
+  ]
+}

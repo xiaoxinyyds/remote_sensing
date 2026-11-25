@@ -1,0 +1,5 @@
+# Verified locally; these lines do not install or modify the existing environment.
+# Local torch build is 2.7.0+cu128. Choose the appropriate official CUDA wheel
+# on a future training server; data preparation itself runs on CPU.
+numpy==1.26.4
+torch==2.7.0

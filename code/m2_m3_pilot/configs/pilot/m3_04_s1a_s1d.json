@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "experiment": "m3_04_s1a_s1d",
+  "model": {
+    "variant": "b2",
+    "encoder_widths": [
+      64,
+      64,
+      64,
+      128
+    ],
+    "decoder_widths": [
+      32,
+      32,
+      64,
+      128
+    ],
+    "n_head": 16,
+    "d_model": 256,
+    "d_k": 4,
+    "num_classes": 19,
+    "frame_chunk_size": 8,
+    "checkpoint_spatial": true,
+    "temporal_dropout": 0.2,
+    "attention_dropout": 0.1,
+    "anchor_count": 12,
+    "time_window": [
+      0,
+      460
+    ],
+    "pixel_chunk_size": 64,
+    "time_bias_hidden": 16,
+    "alignment_dropout": 0.0,
+    "padding_mode": "reflect"
+  },
+  "modules": {
+    "gate_mode": "none",
+    "sar_mode": "shared",
+    "gate_hidden": 32,
+    "adapter_ratio": 8,
+    "gate_logit_bound": 2.0
+  },
+  "training": {
+    "epochs": 100,
+    "batch_size": 4,
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "weight_decay": 0.0,
+    "scheduler": "none",
+    "gradient_accumulation_steps": 1,
+    "amp": true,
+    "seed": 1,
+    "num_workers": 2,
+    "early_stopping": {
+      "min_epochs": 40,
+      "patience": 15,
+      "min_delta": 0.0
+    }
+  },
+  "data": {
+    "protocol_path": "configs/pilot_protocol.json",
+    "normalization_path": "assets/pilot/normalization.json",
+    "missing_config": "configs/pilot_missing.json",
+    "manifest_root": "assets/pilot/manifests"
+  },
+  "augmentation": {
+    "enabled": false,
+    "scenarios": [
+      "none",
+      "random_keep_75",
+      "random_keep_50",
+      "random_keep_25",
+      "block_drop_30d",
+      "block_drop_45d",
+      "block_drop_60d",
+      "optical_missing"
+    ],
+    "weights": [
+      0.3,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+    ],
+    "seed": 1
+  },
+  "distillation": {
+    "enabled": false,
+    "temperature": 2.0,
+    "weight": 0.2,
+    "min_confidence": 0.7,
+    "teacher_checkpoint": "/root/autodl-tmp/remote_sensing/results/oatf_pilot_20261115/m2_00_teacher_clean/fold_1/best.pt",
+    "teacher_config": "configs/pilot/m2_00_teacher_clean.json"
+  },
+  "evaluation": {
+    "selection_scenarios": [
+      "none"
+    ],
+    "validation_scenarios": [
+      "none",
+      "s1a_missing",
+      "s1d_missing"
+    ],
+    "mask_seed": 1
+  },
+  "prototype": {
+    "enabled": false,
+    "weight": 0.1,
+    "temperature": 0.1,
+    "max_samples_per_class": 64,
+    "min_samples_per_class": 2
+  },
+  "pilot": {
+    "active_modalities": [
+      "s1a",
+      "s1d"
+    ],
+    "sar_features": "adapter",
+    "orbit_embedding": false,
+    "orbit_gate": true,
+    "disable_modality_embedding": true
+  },
+  "suite": "m3",
+  "description_zh": "双轨雷达"
+}

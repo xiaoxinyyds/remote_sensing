@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "generator_version": "oatf_orbit_missing_v1",
+  "experiment_fold": 1,
+  "split": "val",
+  "scenario": "s1d_missing",
+  "dropped_modality": "S1D",
+  "seed": 1,
+  "base_none_manifest_fingerprint": "fe35792deb2f7bc6f351903198b71449aa94dcbfb5626842e9573dbdd8cc2956",
+  "metadata_sha256": "be94205b3bfbdb439b26fb2fd68705691fbfc308901807bf474018eda0e0c748",
+  "protocol_fingerprint": "29da06f7423a9b985c5cb34d97967d38885f7a0d7f875c1ff075751545c20250",
+  "patch_ids_sha256": "6cbfdee8bf155410c6c89d64164c5f633dfb966a1debc8ad7da207daf1849bec",
+  "operation": "remove_all_observations_of_named_orbit",
+  "manifest_fingerprint": "0cf0c4133bbc674c9539697536f230983c47b1c0a1c63d04eeeca7c66711c13c"
+}

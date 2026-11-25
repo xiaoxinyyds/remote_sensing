@@ -1,0 +1,3 @@
+# setup.sh reuses the GPU image's CUDA-enabled torch. Do not replace it blindly.
+torch>=2.7
+numpy>=1.26

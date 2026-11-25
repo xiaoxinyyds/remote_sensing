@@ -1,0 +1,5 @@
+# CPU inspection environment for PASTIS-R. Training used CUDA.
+--index-url https://pypi.org/simple
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy==2.4.6
+torch==2.12.1+cpu

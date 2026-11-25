@@ -1,0 +1,84 @@
+{
+  "variant": "B2",
+  "variant_id": "b2",
+  "status": "complete",
+  "created_at_utc": "2026-11-14T21:40:09.247470+00:00",
+  "folds": [
+    {
+      "fold": 1,
+      "test_mIoU": 64.6019421221337,
+      "test_OA": 83.74936871116812,
+      "test_macro_F1": 76.89729441258982,
+      "sample_count": 496,
+      "best_epoch": 97,
+      "checkpoint_sha256": "3c10d1de6559ae0b47d21b08f23d4ee6dc517398067a1bf69ca102f88a4bd930",
+      "test_ids_sha256": "7388fb9f1816da82906cfdfef5f372e9c7271ca69e9be654c632d8cedba4d9c4"
+    },
+    {
+      "fold": 2,
+      "test_mIoU": 66.26421973492977,
+      "test_OA": 84.39912272841939,
+      "test_macro_F1": 78.34962365441108,
+      "sample_count": 487,
+      "best_epoch": 45,
+      "checkpoint_sha256": "61af20485557bee4887e80ceb2dcb4b5de014e9a98c5aa67417f7ab3d176814c",
+      "test_ids_sha256": "7540479560012c599e94c8aa54e42a5e2c15b76e62d43d8a9d3f5ad92f9cdc29"
+    },
+    {
+      "fold": 3,
+      "test_mIoU": 64.96224624652609,
+      "test_OA": 83.38612834908973,
+      "test_macro_F1": 76.93639034366687,
+      "sample_count": 494,
+      "best_epoch": 41,
+      "checkpoint_sha256": "70e893cce83dda502edc0f7d9b839d252f6651b76fe3b75a4224507d796427c0",
+      "test_ids_sha256": "414c0824b4d72cd635dc7d09150d25f911586fc386be39b08a543e8ff17df40a"
+    },
+    {
+      "fold": 4,
+      "test_mIoU": 64.05788376886645,
+      "test_OA": 83.27020620801596,
+      "test_macro_F1": 76.2346257244005,
+      "sample_count": 474,
+      "best_epoch": 47,
+      "checkpoint_sha256": "4cda84ecbb25bc40d6adafc91d29db95ab3de79ad0d590f01d6a7364aff8b041",
+      "test_ids_sha256": "7e6eba542991fcd66bffd4f2c94d70716c15ec056d5b157dd931c0100fcf0917"
+    },
+    {
+      "fold": 5,
+      "test_mIoU": 66.43858008541959,
+      "test_OA": 84.48395290744267,
+      "test_macro_F1": 78.4893830100314,
+      "sample_count": 482,
+      "best_epoch": 47,
+      "checkpoint_sha256": "ff7b9adf5622e446d39fd3d20b9bdbd951ebd80d16f035c41a0c4a36525f2f12",
+      "test_ids_sha256": "6cbfdee8bf155410c6c89d64164c5f633dfb966a1debc8ad7da207daf1849bec"
+    }
+  ],
+  "total_test_samples": 2433,
+  "unique_test_samples": 2433,
+  "primary": {
+    "aggregation": "sum_confusion_matrices_then_compute",
+    "mIoU": 65.3632923346106,
+    "OA": 83.85808233367086,
+    "macro_F1": 77.51759581750721,
+    "valid_pixels": 36022492
+  },
+  "secondary": {
+    "aggregation": "arithmetic_fold_mean_and_sample_std",
+    "units": "percent_0_to_100",
+    "fold_mean_mIoU": 65.26497439157512,
+    "fold_sample_std_mIoU": 1.0445292566985345,
+    "fold_mean_OA": 83.85775578082718,
+    "fold_sample_std_OA": 0.5622712212700341,
+    "fold_mean_macro_F1": 77.38146342901993,
+    "fold_sample_std_macro_F1": 0.9890104181113851
+  },
+  "confusion_matrix_file": "overall_confusion_matrix.json",
+  "evidence_contract": [
+    "run_config.json must contain run_identity with variant or experiment=B2/M1, fold, effective_epochs=100, smoke_run=false and explicit null batch limits",
+    "last.pt/best.pt must contain matching run_identity; last.epoch=100 and last.best_epoch=best.epoch",
+    "test_results.json must contain test_ids and expected_test_ids, with full set equality, sample counts, best checkpoint path/SHA/epoch and trained_run_identity",
+    "run_identity.split_ids_sha256.test must bind expected_test_ids; test_confusion_matrix.json must be a raw 19x19 nonnegative integer matrix consistent with mIoU/OA/macro_F1"
+  ]
+}

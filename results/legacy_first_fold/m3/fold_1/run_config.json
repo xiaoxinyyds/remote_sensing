@@ -1,0 +1,252 @@
+{
+  "config": {
+    "schema_version": 1,
+    "experiment": "m3_shared",
+    "model": {
+      "variant": "b2",
+      "encoder_widths": [
+        64,
+        64,
+        64,
+        128
+      ],
+      "decoder_widths": [
+        32,
+        32,
+        64,
+        128
+      ],
+      "n_head": 16,
+      "d_model": 256,
+      "d_k": 4,
+      "num_classes": 19,
+      "frame_chunk_size": 8,
+      "checkpoint_spatial": true,
+      "temporal_dropout": 0.2,
+      "attention_dropout": 0.1,
+      "anchor_count": 12,
+      "time_window": [
+        0,
+        460
+      ],
+      "pixel_chunk_size": 64,
+      "time_bias_hidden": 16,
+      "alignment_dropout": 0.0,
+      "padding_mode": "reflect"
+    },
+    "modules": {
+      "gate_mode": "none",
+      "sar_mode": "shared",
+      "gate_hidden": 32,
+      "adapter_ratio": 8,
+      "gate_logit_bound": 2.0
+    },
+    "training": {
+      "epochs": 100,
+      "batch_size": 4,
+      "optimizer": "Adam",
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "epsilon": 1e-08,
+      "weight_decay": 0.0,
+      "scheduler": "none",
+      "gradient_accumulation_steps": 1,
+      "amp": true,
+      "seed": 1,
+      "num_workers": 2
+    },
+    "data": {
+      "protocol_path": "configs/protocol_v1_1.json",
+      "normalization_dir": "assets/normalization",
+      "manifest_root": "assets/missing_v1/manifests",
+      "missing_config": "configs/missing_v1.json"
+    },
+    "augmentation": {
+      "enabled": false,
+      "scenarios": [
+        "none",
+        "random_keep_75",
+        "random_keep_50",
+        "random_keep_25",
+        "block_drop_30d",
+        "block_drop_45d",
+        "block_drop_60d",
+        "optical_missing"
+      ],
+      "weights": [
+        0.3,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "seed": 1
+    },
+    "distillation": {
+      "enabled": false,
+      "teacher_pattern": "assets/b2_teacher/fold_{fold}.pt",
+      "temperature": 2.0,
+      "weight": 0.2,
+      "min_confidence": 0.7
+    },
+    "evaluation": {
+      "selection_scenarios": [
+        "none"
+      ],
+      "test_scenarios": [
+        "none",
+        "random_keep_75",
+        "random_keep_50",
+        "random_keep_25",
+        "block_drop_15d",
+        "block_drop_30d",
+        "block_drop_45d",
+        "block_drop_60d",
+        "random_matched_30d",
+        "random_matched_45d",
+        "optical_missing",
+        "sar_missing",
+        "s1a_missing",
+        "s1d_missing"
+      ]
+    }
+  },
+  "run_identity": {
+    "schema_version": 1,
+    "experiment": "m3_shared",
+    "experiment_fold": 1,
+    "config_sha256": "16bd065f20dfeee9534f92aa45d38ae46cf822e3256a126b6ca8d401e1673db8",
+    "model": {
+      "variant": "b2",
+      "encoder_widths": [
+        64,
+        64,
+        64,
+        128
+      ],
+      "decoder_widths": [
+        32,
+        32,
+        64,
+        128
+      ],
+      "n_head": 16,
+      "d_model": 256,
+      "d_k": 4,
+      "num_classes": 19,
+      "frame_chunk_size": 8,
+      "checkpoint_spatial": true,
+      "temporal_dropout": 0.2,
+      "attention_dropout": 0.1,
+      "anchor_count": 12,
+      "time_window": [
+        0,
+        460
+      ],
+      "pixel_chunk_size": 64,
+      "time_bias_hidden": 16,
+      "alignment_dropout": 0.0,
+      "padding_mode": "reflect"
+    },
+    "modules": {
+      "gate_mode": "none",
+      "sar_mode": "shared",
+      "gate_hidden": 32,
+      "adapter_ratio": 8,
+      "gate_logit_bound": 2.0
+    },
+    "training": {
+      "epochs": 100,
+      "batch_size": 4,
+      "optimizer": "Adam",
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "epsilon": 1e-08,
+      "weight_decay": 0.0,
+      "scheduler": "none",
+      "gradient_accumulation_steps": 1,
+      "amp": true,
+      "seed": 1
+    },
+    "augmentation": {
+      "enabled": false,
+      "scenarios": [
+        "none",
+        "random_keep_75",
+        "random_keep_50",
+        "random_keep_25",
+        "block_drop_30d",
+        "block_drop_45d",
+        "block_drop_60d",
+        "optical_missing"
+      ],
+      "weights": [
+        0.3,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "seed": 1
+    },
+    "distillation": {
+      "enabled": false,
+      "teacher_pattern": "assets/b2_teacher/fold_{fold}.pt",
+      "temperature": 2.0,
+      "weight": 0.2,
+      "min_confidence": 0.7
+    },
+    "evaluation": {
+      "selection_scenarios": [
+        "none"
+      ],
+      "test_scenarios": [
+        "none",
+        "random_keep_75",
+        "random_keep_50",
+        "random_keep_25",
+        "block_drop_15d",
+        "block_drop_30d",
+        "block_drop_45d",
+        "block_drop_60d",
+        "random_matched_30d",
+        "random_matched_45d",
+        "optical_missing",
+        "sar_missing",
+        "s1a_missing",
+        "s1d_missing"
+      ]
+    },
+    "mixture_version": "oatf_train_mixture_v1",
+    "effective_epochs": 100,
+    "smoke_run": false,
+    "base_protocol_fingerprint": "942959aa373d51347f271e63a85176e02cd4cc0771e0851d693f0a184679ed5e",
+    "training_fingerprint": "22c72e64bb26a57c789e19a8c09b634d55dcfde4de13ebb4d7209143f519631b",
+    "metadata_sha256": "be94205b3bfbdb439b26fb2fd68705691fbfc308901807bf474018eda0e0c748",
+    "normalization_sha256": "bb99cff2c4bdfdc5920142f6e8870d925cdde6a6436a31f83309bfd952bb899c",
+    "split_ids_sha256": {
+      "train": "cc337d4dc35669e2c60b281e6336921d3a59a9a7df8eae146582daa907833649",
+      "val": "6cbfdee8bf155410c6c89d64164c5f633dfb966a1debc8ad7da207daf1849bec",
+      "test": "7388fb9f1816da82906cfdfef5f372e9c7271ca69e9be654c632d8cedba4d9c4"
+    },
+    "implementation_fingerprint": "edc17f11d7ca7b60aeb1be5ae12a05953f48fadb90b08440640636529ffc53a7",
+    "teacher_sha256": null
+  },
+  "device": "cuda",
+  "effective_amp": true,
+  "effective_epochs": 100,
+  "num_workers": 2,
+  "smoke_run": false
+}

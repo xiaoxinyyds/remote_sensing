@@ -1,0 +1,87 @@
+{
+  "baseline": "B1-late",
+  "status": "complete",
+  "created_at_utc": "2026-11-13T11:24:26.918130+00:00",
+  "folds": [
+    {
+      "fold": 1,
+      "test_mIoU": 64.1381156504696,
+      "test_OA": 83.51146853363332,
+      "sample_count": 496,
+      "best_epoch": 55,
+      "checkpoint_sha256": "cb22945aea30b5f8e8ceb3a5b27758296d5edc3f562186e64c6cc3f5c2743236"
+    },
+    {
+      "fold": 2,
+      "test_mIoU": 65.20284166174898,
+      "test_OA": 84.38161589455096,
+      "sample_count": 487,
+      "best_epoch": 53,
+      "checkpoint_sha256": "db8f7f26a376a0eecd28273bee00ae9574454fc38ffcd6c0f65530c8a0729854"
+    },
+    {
+      "fold": 3,
+      "test_mIoU": 63.86420708267335,
+      "test_OA": 83.1633985210827,
+      "sample_count": 494,
+      "best_epoch": 53,
+      "checkpoint_sha256": "0343760e17e59aa95337169f37562b42f981a7da8dc256fd12ad2672592f0d47"
+    },
+    {
+      "fold": 4,
+      "test_mIoU": 62.833689041829096,
+      "test_OA": 83.43766295214493,
+      "sample_count": 474,
+      "best_epoch": 43,
+      "checkpoint_sha256": "39269017da19b3ecc3a2aebc9c73cb563687f257ae0a1c70281cbf89f7797b0b"
+    },
+    {
+      "fold": 5,
+      "test_mIoU": 66.0393313793971,
+      "test_OA": 84.34238198139184,
+      "sample_count": 482,
+      "best_epoch": 49,
+      "checkpoint_sha256": "44e343268432dff854b40d90bcfa516220084c3db3cf1af10efb8b66873c8f5d"
+    }
+  ],
+  "total_test_samples": 2433,
+  "unique_test_samples": 2433,
+  "primary": {
+    "aggregation": "sum_confusion_matrices_then_compute",
+    "mIoU": 64.55655784464692,
+    "OA": 83.76590381365064,
+    "macro_F1": 76.91831794117672,
+    "per_class_IoU": [
+      74.20852399423215,
+      65.83691666263793,
+      86.57248352301711,
+      87.57454170605278,
+      81.02997130964918,
+      90.14603092845732,
+      59.94541566200547,
+      73.97074774629931,
+      54.298938260350724,
+      88.5823547038427,
+      58.805958394743655,
+      63.759642973404695,
+      38.74989338131009,
+      58.815561010657404,
+      39.193928884793735,
+      83.1249301120181,
+      45.47064329260581,
+      40.96861481822366,
+      35.519501683989425
+    ],
+    "included_classes": 19,
+    "valid_pixels": 36022492,
+    "units": "percent_0_to_100",
+    "matrix_convention": "rows_ground_truth_columns_prediction"
+  },
+  "secondary": {
+    "aggregation": "arithmetic_fold_mean_and_sample_std",
+    "fold_mean_mIoU": 64.41563696322362,
+    "fold_sample_std_mIoU": 1.2389236268525774,
+    "units": "percent_0_to_100"
+  },
+  "confusion_matrix_file": "overall_confusion_matrix.json"
+}

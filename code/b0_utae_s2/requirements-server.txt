@@ -1,0 +1,11 @@
+# Install through setup_server.sh: PyTorch/PyG use their official wheel indexes.
+# Visdom needs the bootstrap setuptools installed before its non-isolated build.
+setuptools==80.9.0
+wheel==0.45.1
+torch==2.7.0+cu128
+torch-scatter==2.1.2+pt27cu128
+numpy==1.26.4
+pandas==2.2.3
+geopandas==1.1.4
+visdom==0.2.4
+torchnet==0.0.4

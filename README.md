@@ -1,0 +1,38 @@
+# PASTIS-R 遥感时序语义分割实验
+
+本仓库归档基于 Sentinel-2 光学和 Sentinel-1 升降轨雷达观测的农田地块语义分割实验。可从每组的指标表追溯到逐折或逐情景报告，再核对训练配置、样本划分、对应源码和模型权重。
+
+| 实验 | 内容与评估范围 | 训练代码 |
+| --- | --- | --- |
+| B0 | U-TAE 仅光学基线，五折。另有早期开发与上游预训练检查记录 | [B0](code/b0_utae_s2/) |
+| B1 | 光学与双轨雷达的后期融合，五折 | [B1](code/b1_late_fusion/) |
+| B2 / Stage 3（M1） | 跨注意力融合基线及连续时间对齐模块，分别完成五折 | [B2 / M1](code/b2_m1/) |
+| Stage 1 | 随机删帧、连续光学缺测与传感器遮蔽清单 | [缺测生成器](code/stage1_missing_observation/) |
+| 早期 M2 / M3 | 普通分配对照和共享雷达对照，各完成原方案第 1 折 | [早期 M2 / M3](code/m2_m3_legacy/) |
+| Stage 4 / M2 | 固定划分上比较缺测训练、门控、缺口统计与蒸馏，共 8 项 | [单划分训练](code/m2_m3_pilot/) |
+| Stage 5 / M3 | 同一划分上的 7 种输入组合、轨道标识与类别原型约束，共 9 项 | [单划分训练](code/m2_m3_pilot/) |
+
+## 核查顺序
+
+1. 从[结果索引](results/README.md)进入各实验。B1、B2 和 M1 的五折测试结果可在统一口径下比较。B0 使用上游评估脚本，保留其历史采样和标签口径。早期 M2 / M3 使用第 1 折训练、验证、测试协议。Stage 4 / 5 使用组 1、2、3、5 共 1,951 个样本训练，组 4 共 482 个样本验证。
+2. 查阅[运行环境与依赖](environment/README.md)和[复现步骤](docs/REPRODUCE.md)。下载官方栅格数据 [PASTIS-R（Zenodo 5735646）](https://zenodo.org/records/5735646)。光学 B0 的上游数据为 [PASTIS（Zenodo 5012942）](https://zenodo.org/records/5012942)。数据目录、标签及论文见 [PASTIS Benchmark](https://github.com/VSainteuf/pastis-benchmark)。
+3. 从[实验归档 Release](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/results-2026-11-25)按组下载权重、训练历史和已保存的预测样本。每个 ZIP 自带成员清单，Release 中另有整包 SHA-256。发布时点与结果索引写在同一提交里。
+
+无需数据集和 GPU 即可核对保存的混淆矩阵与报告指标，在仓库根执行：
+
+```bash
+python tools/verify_results.py
+```
+
+## 阅读 Stage 4 / 5
+
+[下载 Stage 4 / Stage 5 完整结果工作簿](results/fixed_holdout/stage4-stage5-results.xlsx)。
+
+- Stage 4 的选模分数是正常、连续缺 30 天和连续缺 60 天三种验证 mIoU 的平均。普通门控本次综合分最高（67.42%）。使用同一教师蒸馏时，显式缺口统计比严格对照的综合分高 0.34 个百分点，缺 60 天时高 0.13 个百分点。
+- Stage 5 用正常输入的验证 mIoU 选模。光学加双轨的基线得分最高（67.62%）。轨道标识与类别原型约束在不同遮蔽情景下有不同表现，具体差值见结果索引。
+- 同一模型在验证时遮掉一路输入，衡量的是该模型应对输入缺失的能力。单独以一种输入从头训练所得的分数衡量该输入本身能达到的表现。
+- 17 项均为同一固定划分、各跑一次。小幅差异仍需跨划分或重复种子确认。
+
+## 上游出处
+
+U-TAE 源自 [Sainte Fare Garnot 与 Landrieu 的 ICCV 2021 工作](https://openaccess.thecvf.com/content/ICCV2021/html/Garnot_Panoptic_Segmentation_of_Satellite_Image_Time_Series_With_Convolutional_Temporal_ICCV_2021_paper.html)，实现与许可见 [VSainteuf/utae-paps](https://github.com/VSainteuf/utae-paps)。各子项目保留其第三方许可。结果中的预测示例使用 PASTIS-R 验证或测试样本，数据出处为 [Zenodo 5735646](https://doi.org/10.5281/zenodo.5735646)。

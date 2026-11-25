@@ -1,0 +1,37 @@
+{
+  "experiment_id": "B1-late",
+  "description": "Three independent U-TAE-style branches; temporal aggregation before spatial feature concatenation. Adapted baseline, not a claim of exact original-paper reproduction.",
+  "protocol_path": "configs/protocol_v1_1.json",
+  "normalization_dir": "outputs/protocol_v1_1/normalization",
+  "model": {
+    "encoder_widths": [64, 64, 64, 128],
+    "decoder_widths": [32, 32, 64, 128],
+    "n_head": 16,
+    "d_model": 256,
+    "d_k": 4,
+    "num_classes": 19,
+    "frame_chunk_size": 8,
+    "checkpoint_spatial": true,
+    "temporal_dropout": 0.2,
+    "attention_dropout": 0.1,
+    "padding_mode": "reflect"
+  },
+  "training": {
+    "epochs": 100,
+    "batch_size": 4,
+    "lr": 0.001,
+    "seed": 1,
+    "num_workers": 2,
+    "amp": true
+  },
+  "scope": {
+    "train_b0": false,
+    "modalities": ["S2", "S1A", "S1D"],
+    "missing_training": "none",
+    "initialization": "from_scratch",
+    "auxiliary_loss": false,
+    "gap_gate": false,
+    "time_alignment": false,
+    "orbit_complement": false
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "config": {
+    "schema_version": 1,
+    "experiment": "m2_02_block_training",
+    "model": {
+      "variant": "b2",
+      "encoder_widths": [
+        64,
+        64,
+        64,
+        128
+      ],
+      "decoder_widths": [
+        32,
+        32,
+        64,
+        128
+      ],
+      "n_head": 16,
+      "d_model": 256,
+      "d_k": 4,
+      "num_classes": 19,
+      "frame_chunk_size": 8,
+      "checkpoint_spatial": true,
+      "temporal_dropout": 0.2,
+      "attention_dropout": 0.1,
+      "anchor_count": 12,
+      "time_window": [
+        0,
+        460
+      ],
+      "pixel_chunk_size": 64,
+      "time_bias_hidden": 16,
+      "alignment_dropout": 0.0,
+      "padding_mode": "reflect"
+    },
+    "modules": {
+      "gate_mode": "none",
+      "sar_mode": "independent",
+      "gate_hidden": 32,
+      "adapter_ratio": 8,
+      "gate_logit_bound": 2.0
+    },
+    "training": {
+      "epochs": 100,
+      "batch_size": 4,
+      "optimizer": "Adam",
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "epsilon": 1e-08,
+      "weight_decay": 0.0,
+      "scheduler": "none",
+      "gradient_accumulation_steps": 1,
+      "amp": true,
+      "seed": 1,
+      "num_workers": 2,
+      "early_stopping": {
+        "min_epochs": 40,
+        "patience": 15,
+        "min_delta": 0.0
+      }
+    },
+    "data": {
+      "protocol_path": "configs/pilot_protocol.json",
+      "normalization_path": "assets/pilot/normalization.json",
+      "missing_config": "configs/pilot_missing.json",
+      "manifest_root": "assets/pilot/manifests"
+    },
+    "augmentation": {
+      "enabled": true,
+      "scenarios": [
+        "none",
+        "block_drop_30d",
+        "block_drop_45d",
+        "block_drop_60d"
+      ],
+      "weights": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "seed": 1
+    },
+    "distillation": {
+      "enabled": false,
+      "temperature": 2.0,
+      "weight": 0.2,
+      "min_confidence": 0.7,
+      "teacher_checkpoint": "best.pt",
+      "teacher_config": "configs/pilot/m2_00_teacher_clean.json"
+    },
+    "evaluation": {
+      "selection_scenarios": [
+        "none",
+        "block_drop_30d",
+        "block_drop_60d"
+      ],
+      "validation_scenarios": [
+        "none",
+        "random_keep_75",
+        "random_keep_50",
+        "random_keep_25",
+        "block_drop_15d",
+        "block_drop_30d",
+        "block_drop_45d",
+        "block_drop_60d",
+        "random_matched_30d",
+        "random_matched_45d",
+        "optical_missing",
+        "sar_missing",
+        "random_matched_60d"
+      ],
+      "mask_seed": 1
+    },
+    "prototype": {
+      "enabled": false,
+      "weight": 0.1,
+      "temperature": 0.1,
+      "max_samples_per_class": 64,
+      "min_samples_per_class": 2
+    },
+    "pilot": {
+      "active_modalities": [
+        "s2",
+        "s1a",
+        "s1d"
+      ],
+      "sar_features": "plain",
+      "orbit_embedding": false,
+      "orbit_gate": false,
+      "disable_modality_embedding": false
+    },
+    "suite": "m2",
+    "description_zh": "连续删观测训练：与随机训练保持相同保留数量"
+  },
+  "run_identity": {
+    "schema_version": 1,
+    "experiment": "m2_02_block_training",
+    "experiment_fold": 1,
+    "protocol": "pilot_singleholdout_train1235_val4",
+    "train_groups": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "validation_groups": [
+      4
+    ],
+    "pilot_protocol_fingerprint": "29da06f7423a9b985c5cb34d97967d38885f7a0d7f875c1ff075751545c20250",
+    "metadata_sha256": "be94205b3bfbdb439b26fb2fd68705691fbfc308901807bf474018eda0e0c748",
+    "normalization_sha256": "1a094501909e0d06e963fdec26034aa09ae5a8e50ce48d34948c57af818a14d8",
+    "training_ids_sha256": "2a70024ad3f7a482f0a4fa19aecadb078e53aa8f2c71370d73e94403bbb8b5d7",
+    "validation_ids_sha256": "6cbfdee8bf155410c6c89d64164c5f633dfb966a1debc8ad7da207daf1849bec",
+    "active_modalities": [
+      "s2",
+      "s1a",
+      "s1d"
+    ],
+    "config_sha256": "e5f2303492703ef42550d0b3bc3a8a227b5c0445e9defca6bff5b1431ec43957",
+    "implementation_fingerprint": "daef0761e900226c2362f1273a3294eaa73740088ca5170494f10c8a50af32b2",
+    "model": {
+      "variant": "b2",
+      "encoder_widths": [
+        64,
+        64,
+        64,
+        128
+      ],
+      "decoder_widths": [
+        32,
+        32,
+        64,
+        128
+      ],
+      "n_head": 16,
+      "d_model": 256,
+      "d_k": 4,
+      "num_classes": 19,
+      "frame_chunk_size": 8,
+      "checkpoint_spatial": true,
+      "temporal_dropout": 0.2,
+      "attention_dropout": 0.1,
+      "anchor_count": 12,
+      "time_window": [
+        0,
+        460
+      ],
+      "pixel_chunk_size": 64,
+      "time_bias_hidden": 16,
+      "alignment_dropout": 0.0,
+      "padding_mode": "reflect"
+    },
+    "pilot": {
+      "active_modalities": [
+        "s2",
+        "s1a",
+        "s1d"
+      ],
+      "sar_features": "plain",
+      "orbit_embedding": false,
+      "orbit_gate": false,
+      "disable_modality_embedding": false
+    },
+    "modules": {
+      "gate_mode": "none",
+      "sar_mode": "independent",
+      "gate_hidden": 32,
+      "adapter_ratio": 8,
+      "gate_logit_bound": 2.0
+    },
+    "effective_epochs": 100,
+    "smoke_run": false,
+    "device": "cuda",
+    "runtime_signature": {
+      "torch": "2.12.1+cu130",
+      "cuda_runtime": "13.0",
+      "python": "3.12.3",
+      "gpu_name": "NVIDIA GeForce RTX 4080 SUPER",
+      "total_memory_bytes": 33796456448
+    },
+    "validation_manifest_fingerprints": {
+      "val:none": "fe35792deb2f7bc6f351903198b71449aa94dcbfb5626842e9573dbdd8cc2956",
+      "val:random_keep_75": "1287aa2ec4f85efe62d4c13072ccb50c2e6ede72aaaaa1c3d720bc08a6612fb8",
+      "val:random_keep_50": "7e547cf04c617dc43116c011b2f059ddc6a45dde2ab646c16c79a6d9487fedb6",
+      "val:random_keep_25": "e814a2e1b7c406dc98a6961a037abf8202ce93d89f95b6dafa82d2b6109fcc49",
+      "val:block_drop_15d": "3ee716aed16b860f0872195ec9de739370eb2c5b9bd1bd7692b9c9ff14a0d5ff",
+      "val:block_drop_30d": "ce332ade89f6fde4719ec380ea093fd9fbe1e3ddda6dda00848a162cec688226",
+      "val:block_drop_45d": "bd64b3a48fb4d71711ecdaaa2979d135f4332bf744af203663efc193a19c10db",
+      "val:block_drop_60d": "640d8612f60c0fecc863af67b3f6ced7c072588f6ff68fa36f98225f5660724c",
+      "val:random_matched_30d": "e700741b859152080d39ef73726a3f9af26fd91b8f64147ee7ee0db6bf66a39c",
+      "val:random_matched_45d": "d08e18cfbeaab7c34d0829696e8b15960b7be1ad4babfb66f537e8d5386fe88d",
+      "val:optical_missing": "fca0a71244b14eebd632bd91d0e19d8ea68d83f5b4346324224c92b3ae9554b4",
+      "val:sar_missing": "e7fe8c5fe7d40181147d424771a53dffe53dfe385c8b684c4b63c03a185afade",
+      "val:random_matched_60d": "a72dabacece174d60dd97350c4edd187153d1e50a38f80d6212ac66aebf00a85"
+    },
+    "max_train_batches": null,
+    "max_val_batches": null,
+    "num_workers": 2,
+    "teacher_sha256": null
+  },
+  "device": "cuda",
+  "effective_amp": true,
+  "effective_epochs": 100,
+  "smoke_run": false,
+  "pilot_protocol": "singleholdout_train1235_val4",
+  "formal_result": false
+}

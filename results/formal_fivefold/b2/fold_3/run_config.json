@@ -1,0 +1,184 @@
+{
+  "config": {
+    "purpose": "formal_single_fold_B2_baseline_candidate_protocol_v1_1_native_128",
+    "model": {
+      "variant": "b2",
+      "encoder_widths": [
+        64,
+        64,
+        64,
+        128
+      ],
+      "decoder_widths": [
+        32,
+        32,
+        64,
+        128
+      ],
+      "n_head": 16,
+      "d_model": 256,
+      "d_k": 4,
+      "num_classes": 19,
+      "frame_chunk_size": 8,
+      "checkpoint_spatial": true,
+      "temporal_dropout": 0.2,
+      "attention_dropout": 0.1,
+      "anchor_count": 12,
+      "time_window": [
+        0,
+        460
+      ],
+      "pixel_chunk_size": 64,
+      "time_bias_hidden": 16,
+      "alignment_dropout": 0.0,
+      "padding_mode": "reflect"
+    },
+    "training": {
+      "epochs": 100,
+      "batch_size": 4,
+      "optimizer": "Adam",
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "epsilon": 1e-08,
+      "weight_decay": 0.0,
+      "scheduler": "none",
+      "gradient_accumulation_steps": 1,
+      "amp": true,
+      "seed": 1,
+      "num_workers": 2
+    },
+    "data": {
+      "protocol_path": "configs/protocol_v1_1.json",
+      "normalization_dir": "outputs/protocol_v1_1/normalization",
+      "spatial_size": 128,
+      "crop_size": 128,
+      "crop_mode": "none_full_native_patch",
+      "temporal_sampling": "all_original_observations",
+      "split": "train"
+    }
+  },
+  "run_identity": {
+    "baseline": "B2-cross-modal",
+    "candidate_id": "B2-cross-modal",
+    "variant": "B2",
+    "experiment": "B2",
+    "model": {
+      "variant": "b2",
+      "encoder_widths": [
+        64,
+        64,
+        64,
+        128
+      ],
+      "decoder_widths": [
+        32,
+        32,
+        64,
+        128
+      ],
+      "n_head": 16,
+      "d_model": 256,
+      "d_k": 4,
+      "num_classes": 19,
+      "frame_chunk_size": 8,
+      "checkpoint_spatial": true,
+      "temporal_dropout": 0.2,
+      "attention_dropout": 0.1,
+      "anchor_count": 12,
+      "time_window": [
+        0,
+        460
+      ],
+      "pixel_chunk_size": 64,
+      "time_bias_hidden": 16,
+      "alignment_dropout": 0.0,
+      "padding_mode": "reflect"
+    },
+    "training": {
+      "epochs": 100,
+      "batch_size": 4,
+      "optimizer": "Adam",
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "epsilon": 1e-08,
+      "weight_decay": 0.0,
+      "scheduler": "none",
+      "gradient_accumulation_steps": 1,
+      "amp": true,
+      "seed": 1
+    },
+    "data": {
+      "protocol_path": "configs/protocol_v1_1.json",
+      "normalization_dir": "outputs/protocol_v1_1/normalization",
+      "crop_size": 128,
+      "crop_mode": "none_full_native_patch",
+      "temporal_sampling": "all_original_observations",
+      "spatial_size": [
+        128,
+        128
+      ]
+    },
+    "effective_epochs": 100,
+    "effective_amp": true,
+    "max_train_batches": null,
+    "max_val_batches": null,
+    "max_test_batches": null,
+    "smoke_run": false,
+    "fold": 3,
+    "experiment_fold": 3,
+    "protocol_fingerprint": "942959aa373d51347f271e63a85176e02cd4cc0771e0851d693f0a184679ed5e",
+    "metadata_sha256": "be94205b3bfbdb439b26fb2fd68705691fbfc308901807bf474018eda0e0c748",
+    "normalization_sha256": "2c4e0f594ca911e48006eeb32045c155624fd96588aac65026d8d2781d54d18d",
+    "split_ids_sha256": {
+      "train": "92eceb06f4fd7c2cad6215db34437ef7975f64c43c19d7d1cf0b7e8ec42055a0",
+      "val": "7540479560012c599e94c8aa54e42a5e2c15b76e62d43d8a9d3f5ad92f9cdc29",
+      "test": "414c0824b4d72cd635dc7d09150d25f911586fc386be39b08a543e8ff17df40a"
+    },
+    "implementation_fingerprint": "c2b55a911afd9b86e75255606587e0ffc6c9ca9b62b54d3861dedc5ef47c79d5"
+  },
+  "normalization_path": "fold_3.json",
+  "protocol_path": "protocol_v1_1.json",
+  "device": "cuda",
+  "effective_amp": true,
+  "num_workers": 2,
+  "smoke_run": false,
+  "effective_epochs": 100,
+  "resolved_model_config": {
+    "variant": "b2",
+    "encoder_widths": [
+      64,
+      64,
+      64,
+      128
+    ],
+    "decoder_widths": [
+      32,
+      32,
+      64,
+      128
+    ],
+    "n_head": 16,
+    "d_model": 256,
+    "d_k": 4,
+    "num_classes": 19,
+    "frame_chunk_size": 8,
+    "checkpoint_spatial": true,
+    "temporal_dropout": 0.2,
+    "attention_dropout": 0.1,
+    "anchor_count": 12,
+    "time_window": [
+      0,
+      460
+    ],
+    "pixel_chunk_size": 64,
+    "time_bias_hidden": 16,
+    "alignment_dropout": 0.0,
+    "padding_mode": "reflect"
+  }
+}

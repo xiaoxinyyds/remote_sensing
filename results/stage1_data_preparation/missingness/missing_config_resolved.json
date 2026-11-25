@@ -1,0 +1,79 @@
+{
+  "missing_protocol_id": "oatf_pastis_r_missing_v1",
+  "created_date": "2026-11-08",
+  "generator_version": "oatf_missing_v1",
+  "base_protocol_fingerprint": "942959aa373d51347f271e63a85176e02cd4cc0771e0851d693f0a184679ed5e",
+  "reference_date": "2018-09-01",
+  "seed": 1,
+  "window": {
+    "start": "2018-09-01",
+    "end": "2019-12-05"
+  },
+  "anchor_count": 12,
+  "interval_convention": "half_open_start_inclusive_end_exclusive",
+  "empty_block_policy": "keep_zero_effect_do_not_resample",
+  "random_keep_rounding": "ceil_minimum_one_for_random_drop",
+  "evaluation_epoch": null,
+  "training_epoch": "explicit_nonnegative_integer",
+  "full_missing_batch": "masked_zero_placeholder_not_an_observation_model_must_use_modality_present",
+  "statistics_scope": "current_visible_observations_only",
+  "scenarios": [
+    {
+      "name": "none",
+      "mode": "none"
+    },
+    {
+      "name": "random_keep_75",
+      "mode": "random_drop",
+      "keep_fraction": 0.75
+    },
+    {
+      "name": "random_keep_50",
+      "mode": "random_drop",
+      "keep_fraction": 0.5
+    },
+    {
+      "name": "random_keep_25",
+      "mode": "random_drop",
+      "keep_fraction": 0.25
+    },
+    {
+      "name": "block_drop_15d",
+      "mode": "block_drop",
+      "block_days": 15
+    },
+    {
+      "name": "block_drop_30d",
+      "mode": "block_drop",
+      "block_days": 30
+    },
+    {
+      "name": "block_drop_45d",
+      "mode": "block_drop",
+      "block_days": 45
+    },
+    {
+      "name": "block_drop_60d",
+      "mode": "block_drop",
+      "block_days": 60
+    },
+    {
+      "name": "random_matched_30d",
+      "mode": "random_matched",
+      "block_days": 30
+    },
+    {
+      "name": "random_matched_45d",
+      "mode": "random_matched",
+      "block_days": 45
+    },
+    {
+      "name": "optical_missing",
+      "mode": "optical_missing"
+    },
+    {
+      "name": "sar_missing",
+      "mode": "sar_missing"
+    }
+  ]
+}

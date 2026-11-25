@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "experiment": "m2_features_b6",
+  "model": {
+    "variant": "b2",
+    "encoder_widths": [
+      64,
+      64,
+      64,
+      128
+    ],
+    "decoder_widths": [
+      32,
+      32,
+      64,
+      128
+    ],
+    "n_head": 16,
+    "d_model": 256,
+    "d_k": 4,
+    "num_classes": 19,
+    "frame_chunk_size": 8,
+    "checkpoint_spatial": true,
+    "temporal_dropout": 0.2,
+    "attention_dropout": 0.1,
+    "anchor_count": 12,
+    "time_window": [
+      0,
+      460
+    ],
+    "pixel_chunk_size": 64,
+    "time_bias_hidden": 16,
+    "alignment_dropout": 0.0,
+    "padding_mode": "reflect"
+  },
+  "modules": {
+    "gate_mode": "features",
+    "sar_mode": "independent",
+    "gate_hidden": 32,
+    "adapter_ratio": 8,
+    "gate_logit_bound": 2.0
+  },
+  "training": {
+    "epochs": 100,
+    "batch_size": 6,
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "weight_decay": 0.0,
+    "scheduler": "none",
+    "gradient_accumulation_steps": 1,
+    "amp": true,
+    "seed": 1,
+    "num_workers": 2
+  },
+  "data": {
+    "protocol_path": "configs/protocol_v1_1.json",
+    "normalization_dir": "assets/normalization",
+    "manifest_root": "assets/missing_v1/manifests",
+    "missing_config": "configs/missing_v1.json"
+  },
+  "augmentation": {
+    "enabled": true,
+    "scenarios": [
+      "none",
+      "random_keep_75",
+      "random_keep_50",
+      "random_keep_25",
+      "block_drop_30d",
+      "block_drop_45d",
+      "block_drop_60d",
+      "optical_missing"
+    ],
+    "weights": [
+      0.3,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+    ],
+    "seed": 1
+  },
+  "distillation": {
+    "enabled": false,
+    "teacher_pattern": "assets/b2_teacher/fold_{fold}.pt",
+    "temperature": 2.0,
+    "weight": 0.2,
+    "min_confidence": 0.7
+  },
+  "evaluation": {
+    "selection_scenarios": [
+      "none",
+      "block_drop_30d",
+      "block_drop_60d"
+    ],
+    "test_scenarios": [
+      "none",
+      "random_keep_75",
+      "random_keep_50",
+      "random_keep_25",
+      "block_drop_15d",
+      "block_drop_30d",
+      "block_drop_45d",
+      "block_drop_60d",
+      "random_matched_30d",
+      "random_matched_45d",
+      "optical_missing",
+      "sar_missing"
+    ]
+  }
+}

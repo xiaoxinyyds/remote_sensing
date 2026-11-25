@@ -1,0 +1,27 @@
+{
+  "protocol": "original U-TAE optical-only replication",
+  "folds": 5,
+  "primary": {
+    "mIoU": 62.62092490932718,
+    "OA": 83.36969741491008,
+    "macro_F1": 75.26475429445077,
+    "valid_pixels": 35883394,
+    "units": "percent"
+  },
+  "test_samples_by_fold": [
+    496,
+    484,
+    492,
+    472,
+    480
+  ],
+  "expected_samples_by_fold": [
+    496,
+    487,
+    494,
+    474,
+    482
+  ],
+  "evaluated_samples": 2424,
+  "expected_samples": 2433
+}

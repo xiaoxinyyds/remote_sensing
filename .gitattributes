@@ -1,0 +1,6 @@
+# Preserve byte-exact fingerprints in snapshots, configs and reports on Windows too.
+code/** -text
+results/** -text
+*.zip binary
+*.xlsx binary
+*.png binary

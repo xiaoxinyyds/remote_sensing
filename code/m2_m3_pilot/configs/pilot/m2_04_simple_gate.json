@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "experiment": "m2_04_simple_gate",
+  "model": {
+    "variant": "b2",
+    "encoder_widths": [
+      64,
+      64,
+      64,
+      128
+    ],
+    "decoder_widths": [
+      32,
+      32,
+      64,
+      128
+    ],
+    "n_head": 16,
+    "d_model": 256,
+    "d_k": 4,
+    "num_classes": 19,
+    "frame_chunk_size": 8,
+    "checkpoint_spatial": true,
+    "temporal_dropout": 0.2,
+    "attention_dropout": 0.1,
+    "anchor_count": 12,
+    "time_window": [
+      0,
+      460
+    ],
+    "pixel_chunk_size": 64,
+    "time_bias_hidden": 16,
+    "alignment_dropout": 0.0,
+    "padding_mode": "reflect"
+  },
+  "modules": {
+    "gate_mode": "features",
+    "sar_mode": "independent",
+    "gate_hidden": 32,
+    "adapter_ratio": 8,
+    "gate_logit_bound": 2.0
+  },
+  "training": {
+    "epochs": 100,
+    "batch_size": 4,
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "weight_decay": 0.0,
+    "scheduler": "none",
+    "gradient_accumulation_steps": 1,
+    "amp": true,
+    "seed": 1,
+    "num_workers": 2,
+    "early_stopping": {
+      "min_epochs": 40,
+      "patience": 15,
+      "min_delta": 0.0
+    }
+  },
+  "data": {
+    "protocol_path": "configs/pilot_protocol.json",
+    "normalization_path": "assets/pilot/normalization.json",
+    "missing_config": "configs/pilot_missing.json",
+    "manifest_root": "assets/pilot/manifests"
+  },
+  "augmentation": {
+    "enabled": true,
+    "scenarios": [
+      "none",
+      "random_matched_30d",
+      "random_matched_45d",
+      "random_matched_60d",
+      "block_drop_30d",
+      "block_drop_45d",
+      "block_drop_60d"
+    ],
+    "weights": [
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "seed": 1
+  },
+  "distillation": {
+    "enabled": false,
+    "temperature": 2.0,
+    "weight": 0.2,
+    "min_confidence": 0.7,
+    "teacher_checkpoint": "/root/autodl-tmp/remote_sensing/results/oatf_pilot_20261115/m2_00_teacher_clean/fold_1/best.pt",
+    "teacher_config": "configs/pilot/m2_00_teacher_clean.json"
+  },
+  "evaluation": {
+    "selection_scenarios": [
+      "none",
+      "block_drop_30d",
+      "block_drop_60d"
+    ],
+    "validation_scenarios": [
+      "none",
+      "random_keep_75",
+      "random_keep_50",
+      "random_keep_25",
+      "block_drop_15d",
+      "block_drop_30d",
+      "block_drop_45d",
+      "block_drop_60d",
+      "random_matched_30d",
+      "random_matched_45d",
+      "optical_missing",
+      "sar_missing",
+      "random_matched_60d"
+    ],
+    "mask_seed": 1
+  },
+  "prototype": {
+    "enabled": false,
+    "weight": 0.1,
+    "temperature": 0.1,
+    "max_samples_per_class": 64,
+    "min_samples_per_class": 2
+  },
+  "pilot": {
+    "active_modalities": [
+      "s2",
+      "s1a",
+      "s1d"
+    ],
+    "sar_features": "plain",
+    "orbit_embedding": false,
+    "orbit_gate": false,
+    "disable_modality_embedding": false
+  },
+  "suite": "m2",
+  "description_zh": "普通门控，不输入缺口统计"
+}
