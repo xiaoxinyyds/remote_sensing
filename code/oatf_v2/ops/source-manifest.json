@@ -22,6 +22,7 @@
     "assets/normalization/fold_5.json": "4d35ee5372e2ac41085c09e1ca4c2b8793e5932585316c420c3abe0a71dfea23",
     "configs/anysat.json": "b35473d915db5d3c56577502ebf8ae95c5259baaa565ee8f49bd1d62a02daec3",
     "configs/maestro.json": "baad6eca3ea6b37346a0e0b353c4b14075349659155aa4198e3077bb3a0c6de4",
+    "configs/maestro_lr1e4.json": "cd2c94b973a2ded96e1566e60e3df7f5d9e62e894ec01ff93c2fc8c91e03be2a",
     "configs/missing_v1.json": "bb9f4eb0283fe6d90ea62260aa19361b7e5faf1396d6eb19b5a28da570542e94",
     "configs/ours.json": "c050434b6ec4141e90dcb7e46a0c940347dc89744d3c9ebd9bd62b82bf7d3a5f",
     "configs/protocol_v1_1.json": "be9a71caf6fd62cca29da49261c7d0f393660d0e1ea3f74bd266fb1ec303a8a3",
@@ -128,6 +129,7 @@
   "format_version": 1,
   "legacy_project_files_sha256": {
     "configs/maestro.json": "0383a30455727650a5fa59979ac3aabd6cacf263d4652abe9f3974ff588f9431",
+    "configs/maestro_lr1e4.json": "e0a6ac741c9330ede03feb56e36a80ac72f15e0d54bda7dc35a50c88e2afd10d",
     "configs/ours.json": "a81f4835e78a8d512ae9930d3235e595ae77cb36635e154777bd247e345ea308",
     "configs/rsff.json": "78808523bf0bfcfcd3b2cf8f918a942c9753c6de4527a9d9cd2fa0a787eb6be8",
     "configs/utae_segmask.json": "cf4c18c0bdc084904752ed80fdec755c7ad57ad84e332a13c65ed01503ee0d80",

@@ -21,8 +21,8 @@
       "fold": 2
     },
     {
-      "id": "maestro-f3",
-      "model": "maestro",
+      "id": "maestro_lr1e4-f3",
+      "model": "maestro_lr1e4",
       "fold": 3
     },
     {
@@ -36,20 +36,20 @@
       "fold": 4
     },
     {
-      "id": "maestro-f5",
-      "model": "maestro",
+      "id": "maestro_lr1e4-f5",
+      "model": "maestro_lr1e4",
       "fold": 5
     }
   ],
   "west_b": [
     {
-      "id": "maestro-f1",
-      "model": "maestro",
+      "id": "maestro_lr1e4-f1",
+      "model": "maestro_lr1e4",
       "fold": 1
     },
     {
-      "id": "maestro-f2",
-      "model": "maestro",
+      "id": "maestro_lr1e4-f2",
+      "model": "maestro_lr1e4",
       "fold": 2
     },
     {
@@ -63,8 +63,8 @@
       "fold": 3
     },
     {
-      "id": "maestro-f4",
-      "model": "maestro",
+      "id": "maestro_lr1e4-f4",
+      "model": "maestro_lr1e4",
       "fold": 4
     },
     {

@@ -13,6 +13,7 @@ LEGACY_FILES = (
     "src/oatf/nextstage/runner.py",
     "configs/ours.json",
     "configs/maestro.json",
+    "configs/maestro_lr1e4.json",
     "configs/utae_segmask.json",
     "configs/rsff.json",
 )
@@ -30,7 +31,7 @@ UTAE_FILES = (
 )
 CONTROLS = ("queue_earlystop.py", "monitor_earlystop.py")
 HOSTS = ("west_e", "west_b")
-MODELS = ("ours", "maestro", "utae_segmask")
+MODELS = ("ours", "maestro_lr1e4", "utae_segmask")
 
 
 def overlaps(first, second):

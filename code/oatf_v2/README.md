@@ -5,7 +5,7 @@
 | 方法 | 配置 | 正式折数 |
 | --- | --- | ---: |
 | OATF-Net V2 | [ours.json](project_earlystop/configs/ours.json) | 5 |
-| MAESTRO，S1/S2 监督适配 | [maestro.json](project_earlystop/configs/maestro.json) | 5 |
+| MAESTRO，S1/S2 监督适配 | [maestro_lr1e4.json](project_earlystop/configs/maestro_lr1e4.json) | 5 |
 | UTAE-SegMask，三路输入适配 | [utae_segmask.json](project_earlystop/configs/utae_segmask.json) | 5 |
 
 AnySat 适配保留作归档，目前暂停。RSFF 适配在原图 batch 4 的显存验收未通过，留待单独复核。两者各自的配置和源码随目录保存。当前排程包含上表 15 折。OmniSat、Ghana 和 SICKLE 暂未进入本轮部署。Stage 4/5 的固定区域验证见[原结果表](../../results/README.md#stage-4-与-stage-5-固定单划分)。
@@ -32,7 +32,7 @@ python -B code/oatf_v2/ops/fetch_utae_segmask.py
 
 ## 2. 小批量检查与正式训练
 
-用已有归一化，原图 128×128，S2 10 通道，S1A/S1D 各 3 通道，训练从随机权重开始。三种方法使用相同 `seed=1`、`batch_size=4`、Adam 学习率 0.001、无调度。每折至少 40 轮，连续 15 轮正常观测验证 mIoU 无严格提升则早停，最多 100 轮。同分保留较早的最佳权重。运行入口会预留 4 GiB 可用显存和 512 MiB CUDA 余量。
+用已有归一化，原图 128×128，S2 10 通道，S1A/S1D 各 3 通道，训练从随机权重开始。三种方法统一使用 `seed=1`、`batch_size=4`、Adam 和固定学习率。V2 与 UTAE-SegMask 使用 0.001。MAESTRO 修正版使用 0.0001，并从随机权重重新开始。每折至少 40 轮，连续 15 轮正常观测验证 mIoU 无严格提升则早停，最多 100 轮。同分保留较早的最佳权重。运行入口会预留 4 GiB 可用显存和 512 MiB CUDA 余量。
 
 | 折 | 训练组 | 验证组 | 测试组 | 测试图块 |
 | --- | --- | --- | --- | ---: |
@@ -62,7 +62,7 @@ python -B -u train_v2.py \
   --resume auto --test-after-training
 ~~~
 
-其它正式方法将 `MODEL` 改成 `maestro` 或 `utae_segmask`。跨折训练将 `FOLD` 设成 1–5。续训读取同一目录的 `last.pt`，最终测试读取 `best.pt`。`test_results.json` 应有 `formal_result=true`、正确的 `experiment_fold`、`scenarios.none.complete_coverage=true` 以及对应折的完整测试 ID 和混淆矩阵。`history.json` 和 `run_config.json` 用于核对最佳轮、末轮、早停原因、配置及运行环境。推断或短测的指标应保留其原用途。
+其它正式方法将 `MODEL` 改成 `maestro_lr1e4` 或 `utae_segmask`。跨折训练将 `FOLD` 设成 1–5。续训读取同一目录的 `last.pt`，最终测试读取 `best.pt`。`test_results.json` 应有 `formal_result=true`、正确的 `experiment_fold`、`scenarios.none.complete_coverage=true` 以及对应折的完整测试 ID 和混淆矩阵。`history.json` 和 `run_config.json` 用于核对最佳轮、末轮、早停原因、配置及运行环境。推断或短测的指标应保留其原用途。
 
 ## 3. 双机顺序队列与半小时推送
 
@@ -82,7 +82,7 @@ PY=$(command -v python)
 mkdir -p "$SHARED/adapters"
 printf '{"status":"ready"}\n' > "$SHARED/adapters/ours.json.tmp"
 mv "$SHARED/adapters/ours.json.tmp" "$SHARED/adapters/ours.json"
-# 分别为通过验收的 maestro、utae_segmask 写入同样格式的标记。
+# 分别为通过验收的 maestro_lr1e4、utae_segmask 写入同样格式的标记。
 ~~~
 
 两台各跑一个 supervisor。`HOST` 使用分配给本机的角色，取值为 `west_e` 或 `west_b`。
@@ -117,6 +117,10 @@ python -B code/oatf_v2/ops/test_early_stop.py
 ~~~
 
 [迁移前核验](ops/verify_early_stop_upgrade.py) 和 [一次性切换工具](ops/switch_early_stop.py) 对应曾由旧 supervisor 管理的运行，用于复核已经执行的早停切换。全新安装直接使用 `queue_earlystop.py`。
+
+### MAESTRO 配方修正
+
+旧 `maestro.json` 仍可追溯，使用 Adam 0.001 直接从随机权重训练。旧第 1 折有完整的独立测试产物，旧第 2 折观察到持续背景预测。当前队列使用新的 `maestro_lr1e4` 标识。旧配置记录与修正版使用独立的运行目录和完成标记。两者之间保留同一网络、批量、划分、混合精度和早停规则。
 
 ### MAESTRO 小块并行短测
 
