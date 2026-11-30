@@ -11,6 +11,7 @@
 | 早期 M2 / M3 | 普通分配对照和共享雷达对照，各完成原方案第 1 折 | [早期 M2 / M3](code/m2_m3_legacy/) |
 | Stage 4 / M2 | 固定划分上比较缺测训练、门控、缺口统计与蒸馏，共 8 项 | [单划分训练](code/m2_m3_pilot/) |
 | Stage 5 / M3 | 同一划分上的 7 种输入组合、轨道标识与类别原型约束，共 9 项 | [单划分训练](code/m2_m3_pilot/) |
+| OATF-Net V2 | PASTIS-R 上 V2、MAESTRO 与 UTAE-SegMask 的 15 折当前对比，含早停、双机队列和 Server 酱 | [V2 训练与复现](code/oatf_v2/) |
 
 ## 核查顺序
 

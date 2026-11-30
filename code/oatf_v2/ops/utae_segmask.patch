@@ -1,0 +1,65 @@
+--- a/mask2former/matcher.py
++++ b/mask2former/matcher.py
+@@ -2,14 +2,13 @@
+ Copy-Paste from https://github.com/facebookresearch/Mask2Former
+ Modules to compute the matching cost and solve the corresponding LSAP.
+ """
+-from scipy.optimize import linear_sum_assignment
+ 
+ import torch
+ import torch.nn.functional as F
+ from torch import nn, Tensor
+ from torch.cuda.amp import autocast
+ 
+-from detectron2.projects.point_rend.point_features import point_sample
++from mask2former.point_ops import point_sample
+ 
+ 
+ def batch_dice_loss(inputs: Tensor, targets: Tensor):
+@@ -148,6 +147,7 @@
+             )
+             C = C.reshape(num_queries, -1).cpu()
+ 
++            from scipy.optimize import linear_sum_assignment
+             indices.append(linear_sum_assignment(C))
+ 
+         return [
+--- a/mask2former/mask_criterion.py
++++ b/mask2former/mask_criterion.py
+@@ -8,7 +8,7 @@
+ from torch import nn, Tensor
+ import torch.nn.functional as F
+ 
+-from detectron2.projects.point_rend.point_features import (
++from mask2former.point_ops import (
+     get_uncertain_point_coords_with_randomness,
+     point_sample,
+ )
+@@ -178,6 +178,17 @@
+             align_corners=False,
+         ).squeeze(1)
+ 
++        if targets and "valid_pixels" in targets[0]:
++            validity_maps = torch.stack([target["valid_pixels"] for target in targets])
++            validity = validity_maps[src_idx[0]].unsqueeze(1).float()
++            keep = point_sample(validity, point_coords, mode="nearest", align_corners=False).squeeze(1)
++            bce = F.binary_cross_entropy_with_logits(point_logits, point_labels, reduction="none")
++            ce = ((bce * keep).sum(1) / keep.sum(1).clamp_min(1)).sum() / num_masks
++            probs = point_logits.sigmoid() * keep
++            labels = point_labels * keep
++            dice = (1 - (2 * (probs * labels).sum(1) + 1) / (probs.sum(1) + labels.sum(1) + 1)).sum() / num_masks
++            return {"loss_mask": ce, "loss_dice": dice}
++
+         losses = {
+             "loss_mask": sigmoid_ce_loss_jit(point_logits, point_labels, num_masks),
+             "loss_dice": dice_loss_jit(point_logits, point_labels, num_masks),
+--- a/mask2former/mask2former_loss.py
++++ b/mask2former/mask2former_loss.py
+@@ -101,6 +101,7 @@
+                     {
+                         "labels": gt_cls,
+                         "masks": masks,
++                        "valid_pixels": targets_per_image != self.ignore_index,
+                     }
+                 )
+         elif self.task_type == 'maskformer_pano':

@@ -1,0 +1,81 @@
+{
+  "west_e": [
+    {
+      "id": "ours-f1",
+      "model": "ours",
+      "fold": 1
+    },
+    {
+      "id": "utae_segmask-f1",
+      "model": "utae_segmask",
+      "fold": 1
+    },
+    {
+      "id": "ours-f2",
+      "model": "ours",
+      "fold": 2
+    },
+    {
+      "id": "utae_segmask-f2",
+      "model": "utae_segmask",
+      "fold": 2
+    },
+    {
+      "id": "maestro-f3",
+      "model": "maestro",
+      "fold": 3
+    },
+    {
+      "id": "ours-f4",
+      "model": "ours",
+      "fold": 4
+    },
+    {
+      "id": "utae_segmask-f4",
+      "model": "utae_segmask",
+      "fold": 4
+    },
+    {
+      "id": "maestro-f5",
+      "model": "maestro",
+      "fold": 5
+    }
+  ],
+  "west_b": [
+    {
+      "id": "maestro-f1",
+      "model": "maestro",
+      "fold": 1
+    },
+    {
+      "id": "maestro-f2",
+      "model": "maestro",
+      "fold": 2
+    },
+    {
+      "id": "ours-f3",
+      "model": "ours",
+      "fold": 3
+    },
+    {
+      "id": "utae_segmask-f3",
+      "model": "utae_segmask",
+      "fold": 3
+    },
+    {
+      "id": "maestro-f4",
+      "model": "maestro",
+      "fold": 4
+    },
+    {
+      "id": "ours-f5",
+      "model": "ours",
+      "fold": 5
+    },
+    {
+      "id": "utae_segmask-f5",
+      "model": "utae_segmask",
+      "fold": 5
+    }
+  ]
+}

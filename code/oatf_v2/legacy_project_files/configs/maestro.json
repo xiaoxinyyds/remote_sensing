@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "experiment": "v2_pastis_maestro",
+  "model": {
+    "size": "medium",
+    "image_size": 128,
+    "tile_size": 32,
+    "patch_size": 4,
+    "tile_batch": 1,
+    "date_limits": [
+      16,
+      4,
+      4
+    ]
+  },
+  "modules": {
+    "gate_mode": "none",
+    "sar_mode": "independent",
+    "gate_hidden": 32,
+    "adapter_ratio": 8,
+    "gate_logit_bound": 2.0
+  },
+  "training": {
+    "epochs": 100,
+    "batch_size": 4,
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "weight_decay": 0.0,
+    "scheduler": "none",
+    "gradient_accumulation_steps": 1,
+    "amp": true,
+    "seed": 1,
+    "num_workers": 2
+  },
+  "data": {
+    "protocol_path": "configs/protocol_v1_1.json",
+    "normalization_dir": "assets/normalization",
+    "manifest_root": "assets/missing_v1/manifests",
+    "missing_config": "configs/missing_v1.json"
+  },
+  "augmentation": {
+    "enabled": false,
+    "scenarios": [
+      "none",
+      "random_keep_75",
+      "random_keep_50",
+      "random_keep_25",
+      "block_drop_30d",
+      "block_drop_45d",
+      "block_drop_60d",
+      "optical_missing"
+    ],
+    "weights": [
+      0.3,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+    ],
+    "seed": 1
+  },
+  "distillation": {
+    "enabled": false,
+    "teacher_pattern": "assets/b2_teacher/fold_{fold}.pt",
+    "temperature": 2.0,
+    "weight": 0.2,
+    "min_confidence": 0.7
+  },
+  "evaluation": {
+    "selection_scenarios": [
+      "none"
+    ],
+    "test_scenarios": [
+      "none"
+    ],
+    "mask_seed": 1
+  },
+  "adapter": "maestro"
+}

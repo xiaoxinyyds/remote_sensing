@@ -1,0 +1,2 @@
+einops 0.7.0 from PyPI
+SHA256 0f3096f26b914f465f6ff3c66f5478f9a5e380bb367ffc6493a68143fbbf1fd1

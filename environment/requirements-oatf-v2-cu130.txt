@@ -1,0 +1,5 @@
+# Active V2 direct dependencies on Linux x86-64, Python 3.12.3.
+-r requirements-pastis-r-cu130.txt
+# einops 0.7.0 is vendored with MAESTRO.
+# UTAE-SegMask semantic segmentation uses SegMatcher. Its optional Hungarian matcher
+# would require scipy==1.16.3, which was only installed as a side dependency on west_b.

@@ -1,0 +1,8 @@
+/project_earlystop/vendor/utae_segmask/models/
+/project_earlystop/vendor/utae_segmask/mask2former/*.py
+!/project_earlystop/vendor/utae_segmask/mask2former/point_ops.py
+/credentials/
+/monitor/
+/runs/
+/queue_state.json
+*.log
