@@ -12,12 +12,13 @@
 | Stage 4 / M2 | 固定划分上比较缺测训练、门控、缺口统计与蒸馏，共 8 项 | [单划分训练](code/m2_m3_pilot/) |
 | Stage 5 / M3 | 同一划分上的 7 种输入组合、轨道标识与类别原型约束，共 9 项 | [单划分训练](code/m2_m3_pilot/) |
 | OATF-Net V2 | PASTIS-R 上 V2、MAESTRO 与 UTAE-SegMask 的 15 折当前对比，含早停、双机队列和 Server 酱 | [V2 训练与复现](code/oatf_v2/) |
+| OATF-Net V2.1 | 24 锚点时间聚合、光学引导的雷达残差和多尺度融合，正常观测五折 | [V2.1 训练与复现](code/oatf_v2/project_v21/) · [正式结果](results/formal_fivefold/oatf_v21/) |
 
 ## 核查顺序
 
 1. 从[结果索引](results/README.md)进入各实验。B1、B2 和 M1 的五折测试结果可在统一口径下比较。B0 使用上游评估脚本，保留其历史采样和标签口径。早期 M2 / M3 使用第 1 折训练、验证、测试协议。Stage 4 / 5 使用组 1、2、3、5 共 1,951 个样本训练，组 4 共 482 个样本验证。
 2. 查阅[运行环境与依赖](environment/README.md)和[复现步骤](docs/REPRODUCE.md)。下载官方栅格数据 [PASTIS-R（Zenodo 5735646）](https://zenodo.org/records/5735646)。光学 B0 的上游数据为 [PASTIS（Zenodo 5012942）](https://zenodo.org/records/5012942)。数据目录、标签及论文见 [PASTIS Benchmark](https://github.com/VSainteuf/pastis-benchmark)。
-3. 从[实验归档 Release](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/results-2026-11-25)按组下载权重、训练历史和已保存的预测样本。每个 ZIP 自带成员清单，Release 中另有整包 SHA-256。发布时点与结果索引写在同一提交里。
+3. 按实验下载权重和训练历史。每个 ZIP 自带成员清单，Release 中另有整包 SHA-256。 [V2.1 五折归档](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/oatf-v2.1-results-2026-12-07) · [早期实验归档](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/results-2026-11-25)
 
 无需数据集和 GPU 即可核对保存的混淆矩阵与报告指标，在仓库根执行：
 

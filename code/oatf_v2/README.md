@@ -1,5 +1,7 @@
 # OATF-Net V2 · PASTIS-R 五折对比
 
+V2.1 正常观测五折使用独立的训练入口、配置和结果存档。 [V2.1 复现](project_v21/README.md) · [正式五折结果](../../results/formal_fivefold/oatf_v21/)
+
 本目录提供当前三种方法的训练代码、统一划分、归一化、正常观测评估清单、早停、双机队列和进度推送。训练代码、数据协议和启动脚本的 SHA-256 见 [源码清单](ops/source-manifest.json)。OATF-Net V2 的三个模块及首版实现见 [模型设计](project_earlystop/DESIGN_OURS.md)。
 
 | 方法 | 配置 | 正式折数 |

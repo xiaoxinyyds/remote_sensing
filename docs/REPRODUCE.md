@@ -6,6 +6,8 @@
 
 ## 五折实验
 
+OATF-Net V2.1 使用独立的 `configs/ours_v21.json`。源码说明包含真实原图短测、五折训练、最佳权重测试和结果汇总命令。 [V2.1 复现步骤](../code/oatf_v2/project_v21/README.md) · [正式五折结果](../results/formal_fivefold/oatf_v21/)
+
 在 `code/b0_utae_s2` 中运行上游语义分割入口：
 
 ```bash
