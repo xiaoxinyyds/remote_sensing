@@ -1,12 +1,16 @@
 # 实验结果
 
-这里保存实验指标、混淆矩阵、训练配置和样本划分。模型权重、结构化训练历史和已有预测示例按组放在 [GitHub Releases](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/results-2026-11-25)。
+这里保存实验指标、混淆矩阵、训练配置和样本划分。早期实验的模型权重、结构化训练历史和已有预测示例按组放在 [GitHub Releases](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/results-2026-11-25)。
 
 - [Stage 1 数据协议与缺测工具](stage1_data_preparation/README.md)
 - [早期 B0 开发结果](development_b0/README.md)
 - [M2/M3 旧方案第一折](legacy_first_fold/README.md)
 
-## 五折实验
+## Ghana 四作物基线
+
+[数据检查与 A10 性能记录](ghana_baseline/) · [训练配置和运行方式](../code/ghana_baseline/)。2026 年 12 月 14 日主实验已启动，当前只公布数据统计和训练性能。四作物评估采用官方固定划分，单独报告。
+
+## PASTIS-R 五折实验
 
 | 实验 | 测试 mIoU | OA | macro-F1 | 测试块覆盖 |
 |---|---:|---:|---:|---:|
@@ -14,13 +18,18 @@
 | [B1 三模态 Late Fusion](formal_fivefold/b1/overall_results.json) | 64.56% | 83.77% | 76.92% | 2,433 / 2,433 |
 | [B2 Cross-Attention](formal_fivefold/b2/overall_results.json) | 65.36% | 83.86% | 77.52% | 2,433 / 2,433 |
 | [M1 CT-Align](formal_fivefold/m1/overall_results.json) | 65.16% | 83.67% | 77.39% | 2,433 / 2,433 |
+| [OATF-Net V2](formal_fivefold/oatf_v2/ours/overall_results.json) | 64.76% | 83.90% | 77.07% | 2,433 / 2,433 |
+| [UTAE-SegMask](formal_fivefold/oatf_v2/utae_segmask/overall_results.json) | 63.84% | 83.22% | 76.33% | 2,433 / 2,433 |
+| [MAESTRO，学习率 0.0001](formal_fivefold/oatf_v2/maestro_lr1e4/overall_results.json) | 58.55% | 81.47% | 71.76% | 2,433 / 2,433 |
 | [OATF-Net V2.1](formal_fivefold/oatf_v21/overall_results.json) | 66.34% | 84.20% | 78.35% | 2,433 / 2,433 |
 
 分数由五折测试混淆矩阵相加后计算。B0 来自原版 U-TAE 复现，原版测试加载器因批次截尾少评价 9 个图块。B1、B2、M1 使用后续统一协议，均覆盖 2,433 个测试图块。
 
 B2 的[分析](formal_fivefold/b2/analysis/analysis_results.json)和[对比图](formal_fivefold/b2/figures/comparison_overview.png)包含类级结果和 B1/B2/M1 的可比差值。
 
-最新版的模型权重和训练历史见 [OATF-Net V2.1 Release](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/oatf-v2.1-results-2026-12-07)。
+[V2 三种方法的 15 份报告](formal_fivefold/oatf_v2/)按方法列出逐折指标和最佳轮。另提供[截至 V2 的历次实验工作簿](formal_fivefold/oatf_v2/pastis-r-through-v2.xlsx)。V2.1 的分数见上表及[独立报告](formal_fivefold/oatf_v21/)。
+
+V2.1 的模型权重和训练历史见 [OATF-Net V2.1 Release](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/oatf-v2.1-results-2026-12-07)。
 
 ## Stage 4 与 Stage 5 固定单划分
 

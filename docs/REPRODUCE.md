@@ -1,12 +1,23 @@
 # 复现步骤
 
-先用 [环境说明](../environment/README.md)选择对应实验环境。下载 [PASTIS-R](https://zenodo.org/records/5735646) 用于 B1、B2、M1 与 M2 / M3。光学 B0 的上游复现数据入口见 [PASTIS](https://zenodo.org/records/5012942) 和 [B0 说明](../code/b0_utae_s2/README.md)。
+先用[环境说明](../environment/README.md)选择对应实验环境。
+
+## Ghana 四作物基线
+
+参照 [Ghana 运行步骤](../code/ghana_baseline/README.md)准备数据，先执行 CUDA 冒烟测试。使用 A10 正式配置时，验证 mIoU 决定最佳权重和早停，训练结束后自动测试。需要缓存加速和断点恢复时，可按同页的 Linux 部署步骤执行。复核数据规模与吞吐量见[启动记录](../results/ghana_baseline/)。
+
+## PASTIS-R 数据
+
+下载 [PASTIS-R](https://zenodo.org/records/5735646) 用于 B1、B2、M1、M2 / M3、V2 及 V2.1。光学 B0 的上游复现数据入口见 [PASTIS](https://zenodo.org/records/5012942) 和 [B0 说明](../code/b0_utae_s2/README.md)。
 
 设 `DATA` 为解压后的栅格数据根。PASTIS-R 根目录包含 `metadata.geojson`、`DATA_S2/`、`DATA_S1A/`、`DATA_S1D/` 和 `ANNOTATIONS/`。保留数据集提供的归一化及元数据文件。以下 Bash 命令中的 `OUT` 指仓库外可写目录，`FOLD` 从 1 至 5 按实验范围选择。先进入对应代码快照，然后运行命令。
 
 ## 五折实验
 
-OATF-Net V2.1 使用独立的 `configs/ours_v21.json`。源码说明包含真实原图短测、五折训练、最佳权重测试和结果汇总命令。 [V2.1 复现步骤](../code/oatf_v2/project_v21/README.md) · [正式五折结果](../results/formal_fivefold/oatf_v21/)
+[OATF-Net V2、UTAE-SegMask 与 MAESTRO](../code/oatf_v2/README.md)使用相同的五折划分。复现 UTAE-SegMask 前先按说明获取固定版本的第三方源码。逐折训练参数、测试图块和合并结果见[三种方法的报告](../results/formal_fivefold/oatf_v2/)。
+
+
+OATF-Net V2.1 使用独立的 `configs/ours_v21.json`。源码说明包含真实原图短测、五折训练、最佳权重测试和结果汇总命令。 [V2.1 复现步骤](../code/oatf_v2/project_v21/README.md) · [分机运行与监控](../code/oatf_v2/ops/v21/) · [正式五折结果](../results/formal_fivefold/oatf_v21/)
 
 在 `code/b0_utae_s2` 中运行上游语义分割入口：
 
@@ -64,4 +75,4 @@ M2-06 与 M2-07 的原配置指向绝对位置 `/root/autodl-tmp/remote_sensing/
 
 ## 核对已保存的分数
 
-从仓库根执行 `python tools/verify_results.py`，用 JSON 内的混淆矩阵复算 mIoU、OA 和 Macro F1。实验报告标明测试或验证。五折和固定划分报告按各自的选模与评估协议解读。完整训练历史、权重和预测示例的下载入口见 [Release](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/results-2026-11-25)，ZIP 内的 `archive_manifest.json` 列出回档位置及 SHA-256。
+从仓库根执行 `python tools/verify_results.py`，用 JSON 内的混淆矩阵复算 mIoU、OA 和 Macro F1。实验报告标明测试或验证。五折和固定划分报告按各自的选模与评估协议解读。V2.1 权重和历史见 [V2.1 Release](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/oatf-v2.1-results-2026-12-07)。早期实验的训练历史、权重和预测示例见 [Release](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/results-2026-11-25)，ZIP 内的 `archive_manifest.json` 列出回档位置及 SHA-256。

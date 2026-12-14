@@ -1,0 +1,10 @@
+{
+  "gpu_samples": 81,
+  "mean_gpu_util_pct": 94.42,
+  "peak_gpu_memory_mib": 6863,
+  "all_weights_finite": true,
+  "oss_roundtrip_matches": true,
+  "epoch_1_sha256": "d5680ed329f39f1753bdb10e91a8ad21b40296185238e00a96cb37c3e0c418ba",
+  "epoch_1_seconds": 92.0,
+  "epoch_1_valid_pixels": 56671
+}

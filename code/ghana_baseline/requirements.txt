@@ -1,0 +1,4 @@
+# GradScaler 已做版本兼容（>=2.3 用新签名，旧版回退 torch.cuda.amp.GradScaler），
+# 因此 2.1 起即可运行；推荐使用 >=2.3 以获得更新的 AMP 接口。
+torch>=2.1
+numpy>=1.24

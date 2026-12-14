@@ -1,6 +1,13 @@
-# PASTIS-R 遥感时序语义分割实验
+# PASTIS-R 与 Ghana 遥感时序语义分割
 
-本仓库归档基于 Sentinel-2 光学和 Sentinel-1 升降轨雷达观测的农田地块语义分割实验。可从每组的指标表追溯到逐折或逐情景报告，再核对训练配置、样本划分、对应源码和模型权重。
+本仓库用 Sentinel-2 光学和 Sentinel-1 雷达时序观测做农作物语义分割。PASTIS-R 以五折测试和固定划分实验为主，Ghana 使用官方训练、验证、测试划分。两套数据的类别与评估协议不同，分数分开报告。
+
+- **PASTIS-R**　[OATF-Net V2.1](results/formal_fivefold/oatf_v21/) 在 2,433 个测试图块上的合并 mIoU 为 **66.34%**，OA 为 **84.20%**，macro-F1 为 **78.35%**。同一正常观测协议下，[OATF-Net V2、UTAE-SegMask 和 MAESTRO](results/formal_fivefold/oatf_v2/) 的合并 mIoU 分别为 64.76%、63.84% 和 58.55%。
+- **Ghana**　[四作物基线](code/ghana_baseline/)使用固定划分，训练、验证、测试分别为 2,260、298、323 个图块。2026 年 12 月 14 日已启动 S1 + S2 后期融合训练，[启动记录](results/ghana_baseline/)包含数据核查和 A10 测速，尚无正式测试分数。
+
+[分数与逐折报告](results/README.md) · [环境安装](environment/README.md) · [复现步骤](docs/REPRODUCE.md)
+
+## 实验目录
 
 | 实验 | 内容与评估范围 | 训练代码 |
 | --- | --- | --- |
@@ -11,16 +18,17 @@
 | 早期 M2 / M3 | 普通分配对照和共享雷达对照，各完成原方案第 1 折 | [早期 M2 / M3](code/m2_m3_legacy/) |
 | Stage 4 / M2 | 固定划分上比较缺测训练、门控、缺口统计与蒸馏，共 8 项 | [单划分训练](code/m2_m3_pilot/) |
 | Stage 5 / M3 | 同一划分上的 7 种输入组合、轨道标识与类别原型约束，共 9 项 | [单划分训练](code/m2_m3_pilot/) |
-| OATF-Net V2 | PASTIS-R 上 V2、MAESTRO 与 UTAE-SegMask 的 15 折当前对比，含早停、双机队列和 Server 酱 | [V2 训练与复现](code/oatf_v2/) |
-| OATF-Net V2.1 | 24 锚点时间聚合、光学引导的雷达残差和多尺度融合，正常观测五折 | [V2.1 训练与复现](code/oatf_v2/project_v21/) · [正式结果](results/formal_fivefold/oatf_v21/) |
+| OATF-Net V2 | V2、MAESTRO 与 UTAE-SegMask 各完成五折，共 15 份测试报告 | [V2 训练与复现](code/oatf_v2/) · [正式结果](results/formal_fivefold/oatf_v2/) |
+| OATF-Net V2.1 | 24 锚点时间聚合、光学引导的雷达残差和多尺度融合，正常观测五折 | [V2.1 训练与复现](code/oatf_v2/project_v21/) · [队列与监控](code/oatf_v2/ops/v21/) · [正式结果](results/formal_fivefold/oatf_v21/) |
+| Ghana 基线 | S1 + S2 后期融合和 S2 单模态对照配置，含早停、断点续训与可选备份 | [训练与复现](code/ghana_baseline/) · [启动记录](results/ghana_baseline/) |
 
 ## 核查顺序
 
 1. 从[结果索引](results/README.md)进入各实验。B1、B2 和 M1 的五折测试结果可在统一口径下比较。B0 使用上游评估脚本，保留其历史采样和标签口径。早期 M2 / M3 使用第 1 折训练、验证、测试协议。Stage 4 / 5 使用组 1、2、3、5 共 1,951 个样本训练，组 4 共 482 个样本验证。
-2. 查阅[运行环境与依赖](environment/README.md)和[复现步骤](docs/REPRODUCE.md)。下载官方栅格数据 [PASTIS-R（Zenodo 5735646）](https://zenodo.org/records/5735646)。光学 B0 的上游数据为 [PASTIS（Zenodo 5012942）](https://zenodo.org/records/5012942)。数据目录、标签及论文见 [PASTIS Benchmark](https://github.com/VSainteuf/pastis-benchmark)。
-3. 按实验下载权重和训练历史。每个 ZIP 自带成员清单，Release 中另有整包 SHA-256。 [V2.1 五折归档](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/oatf-v2.1-results-2026-12-07) · [早期实验归档](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/results-2026-11-25)
+2. 按实验选择数据。[Ghana 数据说明](code/ghana_baseline/#数据和评估)列出目录结构与四作物标签规则。PASTIS-R 实验下载官方栅格数据 [PASTIS-R（Zenodo 5735646）](https://zenodo.org/records/5735646)。光学 B0 的上游数据为 [PASTIS（Zenodo 5012942）](https://zenodo.org/records/5012942)。数据目录、标签及论文见 [PASTIS Benchmark](https://github.com/VSainteuf/pastis-benchmark)。
+3. 早期实验和 V2.1 的权重与训练历史可从对应 Release 下载。V2 三种方法的归档提供逐轮摘要、配置与权重指纹。每个 ZIP 自带成员清单，Release 中另有整包 SHA-256。 [V2.1 五折归档](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/oatf-v2.1-results-2026-12-07) · [早期实验归档](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/results-2026-11-25)
 
-无需数据集和 GPU 即可核对保存的混淆矩阵与报告指标，在仓库根执行：
+在仓库根目录运行以下命令，即可用 Python 标准库核对 PASTIS-R 混淆矩阵与报告指标。脚本还会检查 V2、UTAE-SegMask、MAESTRO 和 V2.1 各折的测试图块、最佳权重指纹与合并矩阵。
 
 ```bash
 python tools/verify_results.py

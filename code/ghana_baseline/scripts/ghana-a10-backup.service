@@ -1,0 +1,20 @@
+[Unit]
+Description=Mirror completed Ghana training checkpoints to private Shanghai OSS
+After=network-online.target ghana-a10-train.service
+Wants=network-online.target
+StartLimitIntervalSec=1800
+StartLimitBurst=4
+
+[Service]
+EnvironmentFile=-/etc/ghana-a10.conf
+Type=simple
+WorkingDirectory=/opt/ghana-a10/ghana_baseline
+ExecStart=/bin/bash /opt/ghana-a10/ghana_baseline/scripts/backup_a10.sh
+Restart=on-failure
+RestartSec=60
+StandardOutput=append:/opt/ghana-a10/logs/backup.log
+StandardError=inherit
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

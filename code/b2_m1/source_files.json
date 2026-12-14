@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "source_snapshot": "b2_m1",
-  "file_count": 47,
+  "file_count": 56,
   "files": [
     {
       "path": "THIRD_PARTY.md",
@@ -104,9 +104,24 @@
       "sha256": "999090f0e67e39c902bf6dc548a72bcf65ea761a406e284dfaee7a09e9c4d9e9"
     },
     {
+      "path": "server/configure_serverchan.py",
+      "bytes": 3133,
+      "sha256": "8a122c5cf411286cf4df1ca0b3f00b9a8c97433f60fdbfd6bc89b88402fecc3a"
+    },
+    {
+      "path": "server/notification_worker.py",
+      "bytes": 1953,
+      "sha256": "a78a174adea26a52f7b4fc237ac0d77a0f0b05072672d3850534b37ecc3e5dbe"
+    },
+    {
       "path": "server/run_folds.py",
       "bytes": 35011,
       "sha256": "95eb4929447883af59b079314ea8531bb64fa5fa2e9832f5558fe21473d818a2"
+    },
+    {
+      "path": "server/serverchan_notify.py",
+      "bytes": 15656,
+      "sha256": "f1b7e366b72bc14416e6909750f3797f771fbae0baaaa1e3c57afc83e60f6e67"
     },
     {
       "path": "src/oatf/__init__.py",
@@ -234,9 +249,39 @@
       "sha256": "e926b5021b73e908078a892a23e66fa0f3adc57a3c2c6022d0b26962b54d52a8"
     },
     {
+      "path": "tests/test_serverchan_notify.py",
+      "bytes": 15361,
+      "sha256": "81dae895a002f27b6d6ed053f6bd4c53642ab6d95214e171314d7dbdd0b050ec"
+    },
+    {
+      "path": "tools/benchmark_local_capacity.py",
+      "bytes": 19642,
+      "sha256": "0b74ff6d81605b91be984bf27217d09a24f23abdf88a2c6bb1e2e358ceae7ad8"
+    },
+    {
+      "path": "tools/run_capacity_suite.py",
+      "bytes": 3737,
+      "sha256": "b99c5e3fb7501e00f473055fea23eaf9a57acc5f21efafc711788e49c0f842a6"
+    },
+    {
+      "path": "tools/run_gpu_tests.py",
+      "bytes": 1750,
+      "sha256": "f3e2fcf59df6993244a6510f0b8396d02cd522e62ca093bbb50d2de7aafc3941"
+    },
+    {
+      "path": "tools/verify_prototype.py",
+      "bytes": 9986,
+      "sha256": "43cc8cc5da0d25d28bd31d0813940d7d6a57eedcff05505d06c5b26bbac41797"
+    },
+    {
       "path": "train_experiment.py",
       "bytes": 248,
       "sha256": "f33907102ab74d2cccac259b2f9089f64fba7099f4cc408872334a74d5ac305c"
+    },
+    {
+      "path": "train_prototype.py",
+      "bytes": 293,
+      "sha256": "a8f940926401d7b6c046bb19c3dce822327189b675281cb9c2b59504229ca5dc"
     }
   ]
 }

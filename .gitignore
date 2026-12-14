@@ -18,3 +18,5 @@
 /data/
 /runs/
 /outputs/
+/code/ghana_baseline/outputs/
+/code/ghana_baseline/cache/

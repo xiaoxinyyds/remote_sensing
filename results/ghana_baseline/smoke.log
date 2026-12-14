@@ -1,0 +1,7 @@
+[smoke] region=ghana model=late_fusion device=cuda
+[smoke] params=2,142,436
+[smoke] batch s1=(4, 58, 3, 64, 64) s2=(4, 46, 10, 64, 64) label=(4, 64, 64) mask_s1=[29, 29, 58, 29] mask_s2=[46, 46, 46, 45]
+[smoke] step=0 logits=(4, 4, 64, 64) loss=1.2946
+[smoke] step=1 logits=(4, 4, 64, 64) loss=1.1520
+[smoke] eval(4 val samples): mIoU=34.03 OA=68.07 classes_averaged=[0, 1]
+[smoke] OK

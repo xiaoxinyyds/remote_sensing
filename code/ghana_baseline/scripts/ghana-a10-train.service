@@ -1,0 +1,20 @@
+[Unit]
+Description=Ghana S1+S2 four-crop baseline training
+After=local-fs.target
+StartLimitIntervalSec=1800
+StartLimitBurst=4
+
+[Service]
+EnvironmentFile=-/etc/ghana-a10.conf
+Type=simple
+WorkingDirectory=/opt/ghana-a10/ghana_baseline
+ExecStart=/bin/bash /opt/ghana-a10/ghana_baseline/scripts/run_a10.sh
+Restart=on-failure
+RestartSec=25
+KillMode=control-group
+StandardOutput=append:/opt/ghana-a10/logs/train.log
+StandardError=inherit
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

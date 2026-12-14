@@ -1,0 +1,22 @@
+{
+  "region": "ghana",
+  "model_type": "s2_only",
+  "data_root": null,
+  "epochs": 60,
+  "batch_size": 4,
+  "eval_batch_size": 8,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "warmup_steps": 500,
+  "clip_norm": 1.0,
+  "amp": true,
+  "loss_weights": "inv_sqrt",
+  "num_workers": 4,
+  "seed": 1,
+  "checkpoint_interval": 5,
+  "keep_last_checkpoints": 5,
+  "frame_chunk_size": 8,
+  "checkpoint_spatial": true,
+  "temporal_dropout": 0.2,
+  "attention_dropout": 0.1
+}

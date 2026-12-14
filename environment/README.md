@@ -1,6 +1,6 @@
 # 实验环境与安装
 
-下表区分归档中直接记录的环境和供复现使用的安装配置。逐次训练的提取记录见 [runtime-evidence.json](runtime-evidence.json)。
+下表区分归档中直接记录的环境和供复现使用的安装配置。早期实验的逐次训练记录见 [runtime-evidence.json](runtime-evidence.json)。
 
 | 实验 | 原始记录或部署配置 | 数据 |
 |---|---|---|
@@ -8,9 +8,12 @@
 | B1、B2、M1 各五折 | 15 份运行配置均记录 Linux x86-64、Python 3.12.3、PyTorch 2.12.1+cu130、NumPy 2.4.6、RTX 4080 SUPER、AMP 开启。逐折配置未记录显存容量和驱动版本 | [PASTIS-R](https://zenodo.org/records/5735646) |
 | 旧 M2/M3 两项首折 | 两份运行配置均记录 Linux x86-64、Python 3.12.3、PyTorch 2.12.1+cu130 和 NumPy 2.4.6 | [PASTIS-R](https://zenodo.org/records/5735646) |
 | Stage 4 M2（8 项）、Stage 5 M3（9 项） | 17 份运行配置均记录 Python 3.12.3、PyTorch 2.12.1+cu130、CUDA 13.0、RTX 4080 SUPER、33796456448 字节可见显存与 AMP 开启。逐次配置未记录 NumPy、OS 和驱动，安装配置沿用同项目已记录的 NumPy 2.4.6 | [PASTIS-R](https://zenodo.org/records/5735646) |
-| OATF-Net V2 / MAESTRO / UTAE-SegMask | 两台 Linux x86-64，Python 3.12.3，PyTorch 2.12.1+cu130，NumPy 2.4.6，RTX 4080 SUPER 32,760 MiB，驱动 595.71.05，FP16 AMP | [PASTIS-R](https://zenodo.org/records/5735646) |
+| OATF-Net V2 / V2.1 / MAESTRO / UTAE-SegMask | 两台 Linux x86-64，Python 3.12.3，PyTorch 2.12.1+cu130，NumPy 2.4.6，RTX 4080 SUPER 32,760 MiB，驱动 595.71.05，FP16 AMP | [PASTIS-R](https://zenodo.org/records/5735646) |
+| Ghana S1 + S2 | Linux x86-64、Python 3.12.3、PyTorch 2.7.1+cu126、NumPy 1.26.4、NVIDIA A10，FP16 AMP | [Africa Crop Type Mapping v1.0](../code/ghana_baseline/#数据和评估) |
 
-V2 的安装锁见 [V2 CUDA 依赖](requirements-oatf-v2-cu130.txt)，运行步骤见 [V2 README](../code/oatf_v2/README.md)。
+Ghana 使用独立环境，见 [A10 依赖锁](../code/ghana_baseline/requirements-a10-lock.txt)和[安装与缓存步骤](../code/ghana_baseline/#linux-缓存与后台运行)。
+
+V2 与 V2.1 的安装锁见 [V2 CUDA 依赖](requirements-oatf-v2-cu130.txt)，运行步骤见 [V2 README](../code/oatf_v2/README.md)。
 
 PyTorch 版本后缀和 `torch.version.cuda` 表示该发行包的 CUDA 构建版本。`nvidia-smi` 的 `CUDA Version` 表示驱动可支持的版本上限。安装 cu130 应选用支持 CUDA 13.0 的 NVIDIA 驱动，CUDA 13.x 兼容性表列出的最低驱动分支为 580。以成功导入 PyTorch、实际运行 CUDA 张量和各实验显存预检为准。[PyTorch 安装说明](https://pytorch.org/get-started/previous-versions/) · [NVIDIA CUDA 兼容性表](https://docs.nvidia.com/deploy/cuda-compatibility/latest/minor-version-compatibility.html)
 

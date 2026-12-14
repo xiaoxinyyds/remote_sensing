@@ -1,6 +1,6 @@
 # OATF-Net V2 · PASTIS-R 五折对比
 
-V2.1 正常观测五折使用独立的训练入口、配置和结果存档。 [V2.1 复现](project_v21/README.md) · [正式五折结果](../../results/formal_fivefold/oatf_v21/)
+V2.1 正常观测五折使用独立的训练入口、配置和结果存档。 [V2.1 复现](project_v21/README.md) · [V2.1 双机队列与监控](ops/v21/) · [正式五折结果](../../results/formal_fivefold/oatf_v21/)
 
 本目录提供当前三种方法的训练代码、统一划分、归一化、正常观测评估清单、早停、双机队列和进度推送。训练代码、数据协议和启动脚本的 SHA-256 见 [源码清单](ops/source-manifest.json)。OATF-Net V2 的三个模块及首版实现见 [模型设计](project_earlystop/DESIGN_OURS.md)。
 
@@ -10,7 +10,7 @@ V2.1 正常观测五折使用独立的训练入口、配置和结果存档。 [V
 | MAESTRO，S1/S2 监督适配 | [maestro_lr1e4.json](project_earlystop/configs/maestro_lr1e4.json) | 5 |
 | UTAE-SegMask，三路输入适配 | [utae_segmask.json](project_earlystop/configs/utae_segmask.json) | 5 |
 
-AnySat 适配保留作归档，目前暂停。RSFF 适配在原图 batch 4 的显存验收未通过，留待单独复核。两者各自的配置和源码随目录保存。当前排程包含上表 15 折。OmniSat、Ghana 和 SICKLE 暂未进入本轮部署。Stage 4/5 的固定区域验证见[原结果表](../../results/README.md#stage-4-与-stage-5-固定单划分)。
+AnySat 适配保留作归档，目前暂停。RSFF 适配在原图 batch 4 的显存验收未通过，留待单独复核。两者各自的配置和源码随目录保存。上表三种方法均已完成五折，见[逐折报告及汇总](../../results/formal_fivefold/oatf_v2/)。Ghana 另见[四作物基线](../ghana_baseline/)。Stage 4/5 的固定区域验证见[原结果表](../../results/README.md#stage-4-与-stage-5-固定单划分)。
 
 ## 1. 环境、数据与第三方源码
 

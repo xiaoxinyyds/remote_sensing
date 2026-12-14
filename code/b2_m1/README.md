@@ -11,3 +11,21 @@ python train_experiment.py --config configs/m1_full_candidate.json --data-root /
 ```
 
 将折号与结果目录依次改为 1–5 可复现完整五折。
+
+## 本地验证与五折队列
+
+以下命令使用合成数据验证两个模型，开发阶段的固定批次实验可通过 `python train_prototype.py --help` 查看参数。
+
+```bash
+python -m unittest discover -s tests
+python tools/verify_prototype.py --device cpu
+```
+
+在 Linux GPU 服务器上，将本目录的 Python 环境建在 `.venv/` 并安装上述依赖。可先运行容量测试，再按模型启动五折串行队列。把 `--variant b2` 替换为 `--variant m1` 可切换到 M1。
+
+```bash
+.venv/bin/python tools/run_capacity_suite.py --data-root /path/to/PASTIS-R
+.venv/bin/python server/run_folds.py --variant b2 --data-root /path/to/PASTIS-R --result-root /path/to/results/oatf_b2_m1
+```
+
+如需队列通知，可先运行 `python server/configure_serverchan.py` 并按提示输入个人 SendKey。凭据仅保存在本机的 `server/secrets/`，请勿提交。

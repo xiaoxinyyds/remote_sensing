@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "source_snapshot": "b1_late_fusion",
-  "file_count": 49,
+  "file_count": 59,
   "files": [
     {
       "path": "THIRD_PARTY.md",
@@ -99,9 +99,29 @@
       "sha256": "999090f0e67e39c902bf6dc548a72bcf65ea761a406e284dfaee7a09e9c4d9e9"
     },
     {
+      "path": "server/configure_serverchan.py",
+      "bytes": 2821,
+      "sha256": "2e85c30a30afbe95d8f78233c6fb6ec42bd67c30fbd73c48290efff0838c6e03"
+    },
+    {
+      "path": "server/notification_worker.py",
+      "bytes": 1400,
+      "sha256": "1b50c1dba6dbaab89c28ec49bbb0f51d9f082af4d6ba4489a9172f9601b71337"
+    },
+    {
+      "path": "server/preflight.sh",
+      "bytes": 587,
+      "sha256": "bb0cdc054fbe236fcf11f95d41aeaf3f7f7ad699cbbda3892033fb594e005359"
+    },
+    {
       "path": "server/run_folds.py",
       "bytes": 28630,
       "sha256": "4b7f74671f4f072d75b8a88b2884432e5420176c947c1912e9d178d9bfbc9459"
+    },
+    {
+      "path": "server/serverchan_notify.py",
+      "bytes": 17023,
+      "sha256": "4ac89b422f93091cacae254b44c42c01176312df14287aa32a329eea2fa20e14"
     },
     {
       "path": "server/setup.sh",
@@ -234,14 +254,44 @@
       "sha256": "319dc3a12fb9f2eddb89f07c01c89fc25df2134553d41d92c025e85196cdbd9a"
     },
     {
+      "path": "tests/test_serverchan_notify.py",
+      "bytes": 14288,
+      "sha256": "0887dca9c96496b722bc9c5c222836db3bda89d8ca1dc5ab9d4858609db2cc60"
+    },
+    {
+      "path": "tools/build_missing_manifests.py",
+      "bytes": 7021,
+      "sha256": "feee54d7abfdcae7b7c0329aade0b78c28e5078e2988e1d2e6221c30e9ddc848"
+    },
+    {
+      "path": "tools/check_b1_preflight.py",
+      "bytes": 2039,
+      "sha256": "8c3ae85230a7bc0a31abe05af18f26479a1939681e0481618b37dd638d25e6db"
+    },
+    {
       "path": "tools/fit_normalization.py",
       "bytes": 8867,
       "sha256": "10ba756dbb167359afcc517db6277dfe1f9aefb1ee5b0fdcfc543d4d98ad0fb6"
     },
     {
+      "path": "tools/preflight_b1.py",
+      "bytes": 7768,
+      "sha256": "d17d1a0e9799d1b1f740486ed2cd29d26fdf8e937566dfc48825853e2dbaa1cb"
+    },
+    {
       "path": "tools/prepare_protocol.py",
       "bytes": 2690,
       "sha256": "c9db594a7ec3efe1e31ab5d53619a3b5a9482ecace8dce5fc0de54a350d3bc0a"
+    },
+    {
+      "path": "tools/validate_real_b1.py",
+      "bytes": 2183,
+      "sha256": "d14c3a5e27bc8ac222fc469b130b2b42e1115d2a49115ae49214300a3e32b0f3"
+    },
+    {
+      "path": "tools/verify_b1.py",
+      "bytes": 7793,
+      "sha256": "0d337c7eb09ea12752d98fce5b2b5a8485a45ec1d9ababca4def7cc28c88b916"
     },
     {
       "path": "train_b1.py",

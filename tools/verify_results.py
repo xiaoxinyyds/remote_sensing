@@ -33,7 +33,51 @@ def check(record, label):
     return True
 
 
+def check_fivefold(directory, reference):
+    """Verify the four normal-observation OATF comparison archives."""
+    overall = json.loads((directory / 'overall_results.json').read_bytes())
+    pooled = [[0] * 19 for _ in range(19)]
+    covered = set()
+    if len(overall['folds']) != 5:
+        raise ValueError(f'Expected five folds in {directory}')
+    for fold, summary in enumerate(overall['folds'], start=1):
+        folder = directory / f'fold_{fold}'
+        report = json.loads((folder / 'test_results.json').read_bytes())
+        split = json.loads((folder / 'split_patch_ids.json').read_bytes())
+        if split != json.loads((reference / folder.name / 'split_patch_ids.json').read_bytes()):
+            raise ValueError(f'Inconsistent PASTIS-R split in {folder}')
+        scenario = report['scenarios']['none']
+        ids = set(split['test'])
+        if not (report['formal_result'] and report['training_completion_verified']
+                and not report['smoke_run'] and report['experiment'] == overall['experiment']
+                and report['experiment_fold'] == summary['fold'] == fold
+                and report['checkpoint_epoch'] == report['best_epoch'] == summary['best_epoch']
+                and report['checkpoint_sha256'] == scenario['checkpoint_sha256'] == summary['checkpoint_sha256']):
+            raise ValueError(f'Inconsistent run or selected checkpoint in {folder}')
+        if (not scenario['complete_coverage'] or covered.intersection(ids)
+                or not len(ids) == len(split['test']) == scenario['sample_count'] == summary['patches']
+                or sorted(scenario['patch_ids']) != sorted(ids)):
+            raise ValueError(f'Invalid test coverage in {folder}')
+        covered.update(ids)
+        matrix = scenario['confusion_matrix']
+        if not check(scenario, folder) or len(matrix) != 19:
+            raise ValueError(f'Expected a scored 19-class matrix in {folder}')
+        if any(not math.isclose(summary[k], scenario['metrics'][k], abs_tol=1e-8, rel_tol=0)
+               for k in ('mIoU', 'OA', 'macro_F1')):
+            raise ValueError(f'Inconsistent fold summary in {folder}')
+        for total, values in zip(pooled, matrix):
+            for i, pixels in enumerate(values):
+                total[i] += pixels
+    if not (len(covered) == overall['patches'] == 2433 and sum(map(sum, pooled)) == 36022492
+            and pooled == overall['confusion_matrix'] and check(overall, directory)):
+        raise ValueError(f'Inconsistent pooled result in {directory}')
+
+
 def main():
+    formal = ROOT / 'formal_fivefold'
+    reference = formal / 'oatf_v21'
+    for method in ('oatf_v21', 'oatf_v2/ours', 'oatf_v2/utae_segmask', 'oatf_v2/maestro_lr1e4'):
+        check_fivefold(formal / method, reference)
     counts = Counter()
     for file in sorted(ROOT.rglob('*.json')):
         if file.name not in {'validation_results.json', 'test_results.json', 'results.json', 'overall_results.json'}:
