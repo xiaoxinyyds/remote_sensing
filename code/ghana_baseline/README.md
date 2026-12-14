@@ -1,6 +1,6 @@
 # Ghana 四作物语义分割基线
 
-主实验使用 Sentinel-1 和 Sentinel-2 两路时序特征做后期融合。另提供只用 Sentinel-2 做预测的对照配置。[A10 正式配置](configs/ghana_late_fusion_a10.json) · [数据检查与性能记录](../../results/ghana_baseline/)
+主实验使用 Sentinel-1 和 Sentinel-2 两路时序特征做后期融合。另提供只用 Sentinel-2 做预测的对照配置。[A10 正式配置](configs/ghana_late_fusion_a10.json) · [正式结果、数据检查与性能记录](../../results/ghana_baseline/)
 
 ## 数据和评估
 
@@ -16,6 +16,14 @@ ghana/
 ```
 
 按官方 CSV 的 `partition` 列固定划分，0、1、2 分别为训练 2,260 块、验证 298 块、测试 323 块。归一化只统计训练划分。按[原项目预处理](https://github.com/roserustowicz/crop-type-mapping/blob/master/preprocess.py#L71-L116)保留花生、玉米、水稻、大豆，原始标签 1 至 4 映射为 0 至 3。其余像素统一设为 255，训练损失、验证与测试均忽略。报告 mIoU、OA、macro-F1 和混淆矩阵。
+
+## 用已发布的权重评估
+
+在本目录安装依赖后，从 [Ghana Release](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/ghana-baseline-2026-12-14) 下载 `ghana-late-fusion-seed1-eval.zip`，解压到仓库外的可写目录。以下示例假设解压目录为 `/data/ghana-runs`。测试报告、训练历史和归一化参数均在包内。重新评估会另写 `eval_test_best.json`。
+
+```bash
+python evaluate.py --run-dir /data/ghana-runs/ghana_late_fusion_seed1 --data-root /data/africa_crop_type_mapping_v1.0 --split test
+```
 
 ## 直接训练
 

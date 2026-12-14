@@ -73,12 +73,44 @@ def check_fivefold(directory, reference):
         raise ValueError(f'Inconsistent pooled result in {directory}')
 
 
+def check_ghana():
+    directory = ROOT / 'ghana_baseline'
+    report = json.loads((directory / 'test_results.json').read_bytes())
+    split = json.loads((directory / 'data_check.json').read_bytes())
+    history = json.loads((directory / 'history.json').read_bytes())
+    hashes = json.loads((directory / 'checkpoint_sha256.json').read_bytes())
+    result = report['test_metrics']
+    matrix = result['confusion_matrix']
+    metrics = {key: 100 * result[key.lower()] for key in ('mIoU', 'OA', 'macro_F1')}
+    if len(matrix) != 4 or not check({'confusion_matrix': matrix, 'metrics': metrics}, directory):
+        raise ValueError('Expected a scored four-class Ghana confusion matrix')
+    if not (report['num_test_samples'] == split['grids'][2] == 323
+            and sum(map(sum, matrix)) == result['valid_pixels'] == split['valid_pixels'][2] == 59256):
+        raise ValueError('Unexpected Ghana test coverage')
+    for i, row in enumerate(matrix):
+        item = result['per_class'][str(i)]
+        actual, predicted = sum(row), sum(r[i] for r in matrix)
+        if not (actual == item['support_true'] and predicted == item['support_pred']
+                and math.isclose(item['iou'], row[i] / (actual + predicted - row[i]))
+                and math.isclose(item['f1'], 2 * row[i] / (actual + predicted))):
+            raise ValueError(f'Inconsistent Ghana per-class metrics for class {i}')
+    epochs = history['history']
+    best = max(epochs, key=lambda e: e['val_miou'])
+    if not (best['epoch'] == report['best_epoch'] == history['best']['epoch']
+            and best['val_miou'] == report['best_val_miou'] == history['best']['miou']
+            and hashes['best.pt'] == hashes[f"ckpt_epoch_{best['epoch']:04d}.pt"]
+            and hashes['last.pt'] == hashes[f"ckpt_epoch_{len(epochs):04d}.pt"]):
+        raise ValueError('Inconsistent Ghana checkpoint selection')
+
+
 def main():
     formal = ROOT / 'formal_fivefold'
     reference = formal / 'oatf_v21'
     for method in ('oatf_v21', 'oatf_v2/ours', 'oatf_v2/utae_segmask', 'oatf_v2/maestro_lr1e4'):
         check_fivefold(formal / method, reference)
     counts = Counter()
+    check_ghana()
+    counts['Ghana test_metrics'] += 1
     for file in sorted(ROOT.rglob('*.json')):
         if file.name not in {'validation_results.json', 'test_results.json', 'results.json', 'overall_results.json'}:
             continue

@@ -8,7 +8,9 @@
 
 ## Ghana 四作物基线
 
-[数据检查与 A10 性能记录](ghana_baseline/) · [训练配置和运行方式](../code/ghana_baseline/)。2026 年 12 月 14 日主实验已启动，当前只公布数据统计和训练性能。四作物评估采用官方固定划分，单独报告。
+[S1 + S2 后期融合](ghana_baseline/)在第 25 轮早停，测试使用第 12 轮权重。官方测试集共 323 个图块、59,256 个有效像素，mIoU 为 **43.91%**，OA 为 **65.91%**，macro-F1 为 **59.59%**。这是一组固定划分、单种子的结果。
+
+[混淆矩阵与逐类分数](ghana_baseline/test_results.json) · [训练历史](ghana_baseline/history.json) · [训练配置和运行方式](../code/ghana_baseline/)
 
 ## PASTIS-R 五折实验
 

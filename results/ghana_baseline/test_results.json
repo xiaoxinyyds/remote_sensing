@@ -1,0 +1,102 @@
+{
+  "region": "ghana",
+  "model_type": "late_fusion",
+  "split_protocol": "official list_eval_partition.csv (0=train,1=val,2=test)",
+  "metric_protocol": "original paper 4-crop task (raw labels 1-4); unknown(0)/multi-crop pixels masked via ignore_index in train/val/test; OA & macro-F1 per SustainBench official, mIoU added by this project",
+  "best_epoch": 12,
+  "best_val_miou": 0.4550015891455319,
+  "test_metrics": {
+    "oa": 0.6591400027001485,
+    "macro_f1": 0.5959237737196286,
+    "miou": 0.4391230711616274,
+    "classes_averaged": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "valid_pixels": 59256,
+    "per_class": {
+      "0": {
+        "iou": 0.25655659736377223,
+        "f1": 0.4083486536173894,
+        "support_true": 9844,
+        "support_pred": 8650
+      },
+      "1": {
+        "iou": 0.5817715841742752,
+        "f1": 0.7355949367088608,
+        "support_true": 32694,
+        "support_pred": 36431
+      },
+      "2": {
+        "iou": 0.5794944067647317,
+        "f1": 0.7337720276600491,
+        "support_true": 9882,
+        "support_pred": 8050
+      },
+      "3": {
+        "iou": 0.3386696963437306,
+        "f1": 0.5059794768922151,
+        "support_true": 6836,
+        "support_pred": 6125
+      }
+    },
+    "confusion_matrix": [
+      [
+        3776,
+        5071,
+        161,
+        836
+      ],
+      [
+        4258,
+        25424,
+        1166,
+        1846
+      ],
+      [
+        245,
+        2894,
+        6579,
+        164
+      ],
+      [
+        371,
+        3042,
+        144,
+        3279
+      ]
+    ]
+  },
+  "num_test_samples": 323,
+  "seed": 1,
+  "config": {
+    "region": "ghana",
+    "model_type": "late_fusion",
+    "data_root": "africa_crop_type_mapping_v1.0",
+    "epochs": 60,
+    "batch_size": 4,
+    "eval_batch_size": 8,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "warmup_steps": 500,
+    "clip_norm": 1,
+    "amp": true,
+    "loss_weights": "inv_sqrt",
+    "num_workers": 4,
+    "seed": 1,
+    "early_stop_min_epochs": 25,
+    "early_stop_patience": 12,
+    "checkpoint_interval": 1,
+    "keep_last_checkpoints": 60,
+    "step_checkpoint_interval": 100,
+    "log_interval": 25,
+    "frame_chunk_size": 128,
+    "checkpoint_spatial": false,
+    "temporal_dropout": 0.2,
+    "attention_dropout": 0.1,
+    "num_classes": 4
+  },
+  "finished_at": "2026-12-14T12:00:54"
+}

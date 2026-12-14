@@ -4,7 +4,7 @@
 
 ## Ghana 四作物基线
 
-参照 [Ghana 运行步骤](../code/ghana_baseline/README.md)准备数据，先执行 CUDA 冒烟测试。使用 A10 正式配置时，验证 mIoU 决定最佳权重和早停，训练结束后自动测试。需要缓存加速和断点恢复时，可按同页的 Linux 部署步骤执行。复核数据规模与吞吐量见[启动记录](../results/ghana_baseline/)。
+参照 [Ghana 运行步骤](../code/ghana_baseline/README.md)准备数据，先执行 CUDA 冒烟测试。使用 A10 正式配置时，验证 mIoU 决定最佳权重和早停，训练结束后自动测试。需要缓存加速和断点恢复时，可按同页的 Linux 部署步骤执行。[正式报告](../results/ghana_baseline/)列出逐类测试分数、数据规模和吞吐量。
 
 ## PASTIS-R 数据
 
@@ -75,4 +75,4 @@ M2-06 与 M2-07 的原配置指向绝对位置 `/root/autodl-tmp/remote_sensing/
 
 ## 核对已保存的分数
 
-从仓库根执行 `python tools/verify_results.py`，用 JSON 内的混淆矩阵复算 mIoU、OA 和 Macro F1。实验报告标明测试或验证。五折和固定划分报告按各自的选模与评估协议解读。V2.1 权重和历史见 [V2.1 Release](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/oatf-v2.1-results-2026-12-07)。早期实验的训练历史、权重和预测示例见 [Release](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/results-2026-11-25)，ZIP 内的 `archive_manifest.json` 列出回档位置及 SHA-256。
+从仓库根执行 `python tools/verify_results.py`，用 PASTIS-R 与 Ghana 报告内的混淆矩阵复算 mIoU、OA 和 Macro F1。实验报告标明测试或验证。五折和固定划分报告按各自的选模与评估协议解读。V2.1 权重和历史见 [V2.1 Release](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/oatf-v2.1-results-2026-12-07)。早期实验的训练历史、权重和预测示例见 [Release](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/results-2026-11-25)，ZIP 内的 `archive_manifest.json` 列出回档位置及 SHA-256。
