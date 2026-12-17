@@ -1,0 +1,106 @@
+{
+  "smoke": false,
+  "count": 20,
+  "jobs": [
+    {
+      "dataset": "ghana",
+      "method": "v21",
+      "run": "seed_1"
+    },
+    {
+      "dataset": "pastis",
+      "method": "rsff",
+      "run": "fold_1"
+    },
+    {
+      "dataset": "pastis",
+      "method": "rsff",
+      "run": "fold_2"
+    },
+    {
+      "dataset": "pastis",
+      "method": "rsff",
+      "run": "fold_3"
+    },
+    {
+      "dataset": "pastis",
+      "method": "rsff",
+      "run": "fold_4"
+    },
+    {
+      "dataset": "pastis",
+      "method": "rsff",
+      "run": "fold_5"
+    },
+    {
+      "dataset": "pastis",
+      "method": "anysat",
+      "run": "fold_1"
+    },
+    {
+      "dataset": "pastis",
+      "method": "anysat",
+      "run": "fold_2"
+    },
+    {
+      "dataset": "pastis",
+      "method": "anysat",
+      "run": "fold_3"
+    },
+    {
+      "dataset": "pastis",
+      "method": "anysat",
+      "run": "fold_4"
+    },
+    {
+      "dataset": "pastis",
+      "method": "anysat",
+      "run": "fold_5"
+    },
+    {
+      "dataset": "ghana",
+      "method": "utae_segmask",
+      "run": "seed_1"
+    },
+    {
+      "dataset": "ghana",
+      "method": "maestro",
+      "run": "seed_1"
+    },
+    {
+      "dataset": "ghana",
+      "method": "rsff",
+      "run": "seed_1"
+    },
+    {
+      "dataset": "ghana",
+      "method": "anysat",
+      "run": "seed_1"
+    },
+    {
+      "dataset": "sickle",
+      "method": "v21",
+      "run": "seed_1"
+    },
+    {
+      "dataset": "sickle",
+      "method": "utae_segmask",
+      "run": "seed_1"
+    },
+    {
+      "dataset": "sickle",
+      "method": "maestro",
+      "run": "seed_1"
+    },
+    {
+      "dataset": "sickle",
+      "method": "rsff",
+      "run": "seed_1"
+    },
+    {
+      "dataset": "sickle",
+      "method": "anysat",
+      "run": "seed_1"
+    }
+  ]
+}

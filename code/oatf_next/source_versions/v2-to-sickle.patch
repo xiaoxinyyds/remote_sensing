@@ -1,0 +1,44 @@
+--- a/mask2former/mask2former_loss.py
++++ b/mask2former/mask2former_loss.py
+@@ -7,2 +7,2 @@
+-from mask2former.matcher import HungarianMatcher, SegMatcher
+-from mask2former.mask_criterion import SetCriterion
++from vendor.utae_segmask.mask2former.matcher import HungarianMatcher, SegMatcher
++from vendor.utae_segmask.mask2former.mask_criterion import SetCriterion
+--- a/mask2former/mask_criterion.py
++++ b/mask2former/mask_criterion.py
+@@ -11 +11 @@
+-from mask2former.point_ops import (
++from vendor.utae_segmask.mask2former.point_ops import (
+@@ -16,2 +16,2 @@
+-from mask2former import dist_helper
+-from mask2former.misc import nested_tensor_from_tensor_list
++from vendor.utae_segmask.mask2former import dist_helper
++from vendor.utae_segmask.mask2former.misc import nested_tensor_from_tensor_list
+@@ -152,0 +153,6 @@
++
++        # SICKLE has sparse crop masks. Do not blend unlabelled neighbours into target points.
++        if targets and "valid_pixels" in targets[0] and target_masks.shape[-2:] == (32, 32):
++            from adapters.sparse_masks import sparse_mask_losses
++            valid = torch.stack([t["valid_pixels"] for t in targets])[src_idx[0]]
++            return sparse_mask_losses(src_masks, target_masks, valid, num_masks)
+--- a/mask2former/matcher.py
++++ b/mask2former/matcher.py
+@@ -11 +11 @@
+-from mask2former.point_ops import point_sample
++from vendor.utae_segmask.mask2former.point_ops import point_sample
+--- a/models/ltae.py
++++ b/models/ltae.py
+@@ -7 +7 @@
+-from models.positional_encoding import PositionalEncoder
++from vendor.utae_segmask.models.positional_encoding import PositionalEncoder
+--- a/models/utae_segmask.py
++++ b/models/utae_segmask.py
+@@ -8,2 +8,2 @@
+-from models.ltae import LTAE2d
+-from mask2former.mask2decoder import SimpleMask2FormerDecoder
++from vendor.utae_segmask.models.ltae import LTAE2d
++from vendor.utae_segmask.mask2former.mask2decoder import SimpleMask2FormerDecoder
+@@ -134 +134 @@
+-        self.mask_decoder = SimpleMask2FormerDecoder(in_channels=decoder_widths[0],)
++        self.mask_decoder = SimpleMask2FormerDecoder(in_channels=decoder_widths[0], num_class=out_conv[1])

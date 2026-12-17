@@ -1,5 +1,7 @@
 # 实验结果
 
+最新对照见[完整工作簿](oatf_next/comparison.xlsx)和[分方法结果页](oatf_next/)。Ghana 与 SICKLE 各新增五项，包含训练历史、样本划分、逐类分数与断点 SHA-256。[机器可读 CSV](oatf_next/metrics.csv) 保存 0 到 1 的原始分数。工作簿另列历史结果及论文引用。
+
 这里保存实验指标、混淆矩阵、训练配置和样本划分。早期实验的模型权重、结构化训练历史和已有预测示例按组放在 [GitHub Releases](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/results-2026-11-25)。
 
 - [Stage 1 数据协议与缺测工具](stage1_data_preparation/README.md)

@@ -1,5 +1,7 @@
 # 实验环境与安装
 
+新增的 [Ghana 与 SICKLE 工程](../code/oatf_next/)使用 [requirements.txt](../code/oatf_next/requirements.txt)。Ghana 五项、SICKLE 的 V2.1 与 UTAE-SegMask 最终报告记录 A10 和 PyTorch 2.7.1+cu126。其余三项 SICKLE 最终报告记录 RTX 4080 和 PyTorch 2.12.1+cu130。处理 SICKLE 原始掩码还需 rasterio。[PASTIS-R 续训入口](../code/oatf_next/PASTIS_ANY_SAT.md) 另列分卷解压依赖。
+
 下表区分归档中直接记录的环境和供复现使用的安装配置。早期实验的逐次训练记录见 [runtime-evidence.json](runtime-evidence.json)。
 
 | 实验 | 原始记录或部署配置 | 数据 |

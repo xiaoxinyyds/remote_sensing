@@ -1,9 +1,26 @@
-# PASTIS-R 与 Ghana 遥感时序语义分割
+# PASTIS-R、Ghana 与 SICKLE 遥感时序语义分割
 
-本仓库用 Sentinel-2 光学和 Sentinel-1 雷达时序观测做农作物语义分割。PASTIS-R 以五折测试和固定划分实验为主，Ghana 使用官方训练、验证、测试划分。两套数据的类别与评估协议不同，分数分开报告。
+本仓库用 Sentinel-2 光学和 Sentinel-1 雷达时序观测做农作物语义分割。PASTIS-R 汇总五折测试混淆矩阵，Ghana 使用官方测试集，SICKLE 报告公开验证集上水稻这一类的 IoU。各列指标均为百分数，只在相同评估口径内比较。
+
+[下载完整实验对照表](results/oatf_next/comparison.xlsx) · [逐项报告和选模轮次](results/oatf_next/) · [训练与数据准备](code/oatf_next/) · [完整性检查](tools/verify_results.py)
+
+| 方法 | PASTIS-R 测试 mIoU | Ghana 测试 mIoU | SICKLE 验证水稻 IoU |
+| --- | ---: | ---: | ---: |
+| Late Fusion | | 43.91 | |
+| AnySat Base | | 39.26 | 69.21 |
+| MAESTRO | 58.55 | 14.26 | 49.19 |
+| UTAE-SegMask | 63.84 | 31.66 | 63.57 |
+| RSFF | 61.75† | **46.74** | **83.25** |
+| OATF-Net V2.1 | **66.34** | 42.15 | 74.00 |
+
+截至 2026 年 12 月 17 日，计划内 16 组已有 14 组项目实测和 1 组文献引用。[PASTIS-R AnySat Base](code/oatf_next/PASTIS_ANY_SAT.md) 待完成五折。Late Fusion 在这张表中仅作为 Ghana 基线。† 标记 [He 等（2026）表 2](https://doi.org/10.1080/15481603.2026.2739002) 的论文值，采用 64 × 64 裁剪，单独列作参考。其余对比方法使用本项目的输入和训练配置。
+
+## 数据与评估
 
 - **PASTIS-R**　[OATF-Net V2.1](results/formal_fivefold/oatf_v21/) 在 2,433 个测试图块上的合并 mIoU 为 **66.34%**，OA 为 **84.20%**，macro-F1 为 **78.35%**。同一正常观测协议下，[OATF-Net V2、UTAE-SegMask 和 MAESTRO](results/formal_fivefold/oatf_v2/) 的合并 mIoU 分别为 64.76%、63.84% 和 58.55%。
 - **Ghana**　[四作物基线](code/ghana_baseline/)使用固定划分，训练、验证、测试分别为 2,260、298、323 个图块。[S1 + S2 后期融合](results/ghana_baseline/)在 59,256 个有效测试像素上取得 **43.91% mIoU**、**65.91% OA** 和 **59.59% macro-F1**。[下载评估包](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/ghana-baseline-2026-12-14)
+
+- **SICKLE**　五种方法使用同一固定划分，训练 1,937 个图块，验证 227 个图块。公开数据缺少独立测试标签，验证集同时用于选模和报告，按 9,860 个有效像素合并计算水稻 IoU。
 
 [分数与逐折报告](results/README.md) · [环境安装](environment/README.md) · [复现步骤](docs/REPRODUCE.md)
 
@@ -21,6 +38,8 @@
 | OATF-Net V2 | V2、MAESTRO 与 UTAE-SegMask 各完成五折，共 15 份测试报告 | [V2 训练与复现](code/oatf_v2/) · [正式结果](results/formal_fivefold/oatf_v2/) |
 | OATF-Net V2.1 | 24 锚点时间聚合、光学引导的雷达残差和多尺度融合，正常观测五折 | [V2.1 训练与复现](code/oatf_v2/project_v21/) · [队列与监控](code/oatf_v2/ops/v21/) · [正式结果](results/formal_fivefold/oatf_v21/) |
 | Ghana 基线 | S1 + S2 后期融合和 S2 单模态对照配置，含早停、断点续训与可选备份 | [训练与复现](code/ghana_baseline/) · [测试结果](results/ghana_baseline/) |
+| Ghana 与 SICKLE | 五种方法各 1 个种子，共 10 次完整训练 | [源码版本](code/oatf_next/SOURCES.md) · [指标 CSV](results/oatf_next/metrics.csv) |
+| PASTIS-R 扩展 | AnySat Base 的轮内续训、分折与汇总，以及可选的 RSFF 复现 | [启动步骤](code/oatf_next/PASTIS_ANY_SAT.md) · [模型配置](code/oatf_next/pastis/) |
 
 ## 核查顺序
 
@@ -28,7 +47,7 @@
 2. 按实验选择数据。[Ghana 数据说明](code/ghana_baseline/#数据和评估)列出目录结构与四作物标签规则。PASTIS-R 实验下载官方栅格数据 [PASTIS-R（Zenodo 5735646）](https://zenodo.org/records/5735646)。光学 B0 的上游数据为 [PASTIS（Zenodo 5012942）](https://zenodo.org/records/5012942)。数据目录、标签及论文见 [PASTIS Benchmark](https://github.com/VSainteuf/pastis-benchmark)。
 3. 早期实验和 V2.1 的权重与训练历史可从对应 Release 下载。V2 三种方法的归档提供逐轮摘要、配置与权重指纹。每个 ZIP 自带成员清单，Release 中另有整包 SHA-256。 [V2.1 五折归档](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/oatf-v2.1-results-2026-12-07) · [早期实验归档](https://github.com/xiaoxinyyds/remote_sensing/releases/tag/results-2026-11-25)
 
-在仓库根目录运行以下命令，即可用 Python 标准库核对 PASTIS-R 和 Ghana 的混淆矩阵与报告指标。脚本还会检查 V2、UTAE-SegMask、MAESTRO 和 V2.1 各折的测试图块、最佳权重指纹与合并矩阵。
+在仓库根目录运行以下命令，使用 Python 标准库核对三套数据的混淆矩阵与报告指标。脚本还会检查各折的测试图块、选模轮次、权重指纹记录与汇总数值。无需下载数据或权重。
 
 ```bash
 python tools/verify_results.py

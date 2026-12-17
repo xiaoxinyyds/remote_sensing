@@ -1,0 +1,6 @@
+﻿方法,PASTIS-R 测试 mIoU (%),Ghana 测试 mIoU (%),SICKLE 测试水稻 IoU (%),测试样本标准差 (百分点),SICKLE 验证水稻 IoU (%),验证样本标准差 (百分点)
+MAESTRO,58.54524289805929,,,,,
+UTAE-SegMask,63.84040024114492,,,,,
+RSFF,,,,,,
+AnySat Base,,,,,,
+OATF-Net V2.1,66.33539755497493,,,,,

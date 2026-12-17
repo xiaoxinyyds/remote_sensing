@@ -1,0 +1,15 @@
+{
+  "source": "africa_crop_type_mapping_v1.0/ghana",
+  "split_sha256": "43e38c69bc8cbc431ba10b7a02f04075db2c08d6dbd571211046b97b0e69065a",
+  "grids": [
+    2260,
+    298,
+    323
+  ],
+  "valid_pixels": [
+    459352,
+    56671,
+    59256
+  ],
+  "arrays": 5762
+}

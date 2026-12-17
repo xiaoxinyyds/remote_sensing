@@ -6,6 +6,10 @@
 
 参照 [Ghana 运行步骤](../code/ghana_baseline/README.md)准备数据，先执行 CUDA 冒烟测试。使用 A10 正式配置时，验证 mIoU 决定最佳权重和早停，训练结束后自动测试。需要缓存加速和断点恢复时，可按同页的 Linux 部署步骤执行。[正式报告](../results/ghana_baseline/)列出逐类测试分数、数据规模和吞吐量。
 
+## Ghana 与 SICKLE 五种方法
+
+在仓库根目录运行 `python tools/verify_results.py` 可离线复算已发布报告。训练前按[版本说明](../code/oatf_next/SOURCES.md)还原与报告一致的源文件，再按[数据准备与运行示例](../code/oatf_next/README.md)生成缓存、短测和训练。[逐项报告](../results/oatf_next/)列出每组的训练轮次和最佳模型。PASTIS-R AnySat Base 的五折训练另见[分折与恢复](../code/oatf_next/PASTIS_ANY_SAT.md)。
+
 ## PASTIS-R 数据
 
 下载 [PASTIS-R](https://zenodo.org/records/5735646) 用于 B1、B2、M1、M2 / M3、V2 及 V2.1。光学 B0 的上游复现数据入口见 [PASTIS](https://zenodo.org/records/5012942) 和 [B0 说明](../code/b0_utae_s2/README.md)。
@@ -71,7 +75,7 @@ python server/pilot_queue.py --suite "$SUITE" --plan configs/pilot_plan.json \
 
 单项训练可调用 `python train_pilot.py --config configs/pilot/<实验名>.json --data-root "$DATA" --run-dir "$OUT/<实验名>/fold_1" --device cuda`。`fold_1` 是固定单划分的保存目录名。配置统一采用 batch 4、seed 1、最多 100 轮、至少 40 轮后连续 15 轮无提升则早停。Stage 4 的三情景综合分及 Stage 5 的正常验证 mIoU 分别用于选取最佳权重。
 
-M2-06 与 M2-07 的原配置指向绝对位置 `/root/autodl-tmp/remote_sensing/results/oatf_pilot_20261115/m2_00_teacher_clean/fold_1/best.pt`。复现时可使用该位置，或另存学生配置副本并将 `distillation.teacher_checkpoint` 改为本地教师权重的绝对路径。`validation_results.json` 必须与教师的 `best.pt` 放在同一目录，教师 SHA-256 与训练身份也会核对。路径修改会改变配置指纹，适用于创建新运行目录。M2-06 与 M2-07 用同一份完成的教师，固定训练划分和清单也相同。
+M2-06 与 M2-07 的原配置记录了训练机上教师权重的绝对路径。复现时可另存学生配置副本，将 `distillation.teacher_checkpoint` 改为本地 `m2_00_teacher_clean/fold_1/best.pt` 的绝对路径。`validation_results.json` 必须与教师的 `best.pt` 放在同一目录，教师 SHA-256 与训练身份也会核对。路径修改会改变配置指纹，适用于创建新运行目录。M2-06 与 M2-07 用同一份完成的教师，固定训练划分和清单也相同。
 
 ## 核对已保存的分数
 

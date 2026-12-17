@@ -1,0 +1,164 @@
+{
+  "sickle_seeds": [
+    1
+  ],
+  "groups": {
+    "pastis/rsff": {
+      "required": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "verified": [],
+      "missing": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "detail": {}
+    },
+    "pastis/anysat": {
+      "required": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "verified": [],
+      "missing": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "detail": {}
+    },
+    "ghana/maestro": {
+      "required": [
+        1
+      ],
+      "verified": [],
+      "missing": [
+        1
+      ],
+      "detail": {}
+    },
+    "ghana/utae_segmask": {
+      "required": [
+        1
+      ],
+      "verified": [],
+      "missing": [
+        1
+      ],
+      "detail": {}
+    },
+    "ghana/rsff": {
+      "required": [
+        1
+      ],
+      "verified": [],
+      "missing": [
+        1
+      ],
+      "detail": {}
+    },
+    "ghana/anysat": {
+      "required": [
+        1
+      ],
+      "verified": [],
+      "missing": [
+        1
+      ],
+      "detail": {}
+    },
+    "ghana/v21": {
+      "required": [
+        1
+      ],
+      "verified": [],
+      "missing": [
+        1
+      ],
+      "detail": {}
+    },
+    "sickle/maestro": {
+      "required": [
+        1
+      ],
+      "verified": [],
+      "missing": [
+        1
+      ],
+      "detail": {}
+    },
+    "sickle/utae_segmask": {
+      "required": [
+        1
+      ],
+      "verified": [],
+      "missing": [
+        1
+      ],
+      "detail": {}
+    },
+    "sickle/rsff": {
+      "required": [
+        1
+      ],
+      "verified": [],
+      "missing": [
+        1
+      ],
+      "detail": {}
+    },
+    "sickle/anysat": {
+      "required": [
+        1
+      ],
+      "verified": [],
+      "missing": [
+        1
+      ],
+      "detail": {}
+    },
+    "sickle/v21": {
+      "required": [
+        1
+      ],
+      "verified": [],
+      "missing": [
+        1
+      ],
+      "detail": {}
+    }
+  },
+  "errors": [],
+  "frozen": {
+    "v21": "90c1bebe771df27f123e83156982e16ca6cdbc26d408038a7a1a8a167b7a36d9",
+    "maestro": "0330723d5f62ca169c9b12a71f5524432831b8b0a1e909a33d31c252b5d25bd6",
+    "utae_segmask": "0786708eb7815ed471ee4e1a356abd704190177eb3f474ebece86368c0cc28a2",
+    "late_fusion": "18342496679fc65f86bb9ec687dfddc83cbe5f708993ea7da7d94c450c0809f5"
+  },
+  "ghana_late_fusion_percent": 43.912307116162744,
+  "scores_percent": {
+    "maestro": {
+      "pastis": 58.54524289805929
+    },
+    "utae_segmask": {
+      "pastis": 63.84040024114492
+    },
+    "rsff": {},
+    "anysat": {},
+    "v21": {
+      "pastis": 66.33539755497493
+    }
+  }
+}

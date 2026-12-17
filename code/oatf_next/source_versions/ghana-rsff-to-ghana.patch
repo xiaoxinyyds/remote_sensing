@@ -1,0 +1,35 @@
+--- a/protocol.py
++++ b/protocol.py
+@@ -91,8 +91 @@
+-            # Retry the same full batch once in fp32. Never drop a chip or label.
+-            from adapters.rsff_dual import RSFFAdapted
+-            if amp and isinstance(model, RSFFAdapted):
+-                print(f"[eval] FP32 retry for {batch['id']}", flush=True)
+-                with torch.autocast(device.type, enabled=False):
+-                    logits = model(batch)["logits"]
+-            if not torch.isfinite(logits).all():
+-                raise ValueError(f"Non-finite predictions for {batch['id']}")
++            raise ValueError("Non-finite predictions")
+--- a/train.py
++++ b/train.py
+@@ -56 +56 @@
+-        files.extend(sorted((ROOT/directory).rglob("*.py"), key=lambda f: f.relative_to(ROOT).parts))
++        files.extend(sorted((ROOT/directory).rglob("*.py")))
+@@ -89,2 +88,0 @@
+-    if a.method == "rsff" and a.dataset == "ghana":
+-        config["precision_policy"] = "fp32_qk_topk_softmax_v1"
+@@ -193,2 +190,0 @@
+-                if a.method == "rsff" and not torch.isfinite(pred["logits"]).all():
+-                    raise FloatingPointError(f"Non-finite training logits for {batch['id']}")
+@@ -218,3 +213,0 @@
+-        if a.method == "rsff" and a.dataset == "ghana":
+-            # A failed validation can be retried without training the last batches again.
+-            save()
+--- a/vendor/rsff/networks/myblocks_finalnew.py
++++ b/vendor/rsff/networks/myblocks_finalnew.py
+@@ -470,4 +470 @@
+-        # Ghana S1 can drive unscaled QK^T past 65504. Promote before the
+-        # product, keeping top-k and softmax in fp32. V projection still uses AMP.
+-        with torch.autocast(device_type=q.device.type, enabled=False):
+-            attn = torch.matmul(q.float(), k.float().transpose(-2, -1)) * self.scale
++        attn = torch.matmul(q, k.transpose(-2, -1)) * self.scale         ### (B, num_heads, HW, HW/R²)

@@ -1,0 +1,3 @@
+# Install into an environment with CUDA PyTorch 2.7 or newer
+numpy>=1.26.4,<3
+zstandard>=0.22,<1

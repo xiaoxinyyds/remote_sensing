@@ -1,0 +1,119 @@
+--- a/protocol.py
++++ b/protocol.py
+@@ -74,25 +74,2 @@
+-        selected = {}
+-        for s, dataset in sets.items():
+-            if s == "test":
+-                continue
+-            n = min(smoke, len(dataset))
+-            indices = list(range(n))
+-            if task == "sickle" and n >= 2:
+-                # IDs are grouped by plot. First-N can contain no rice at all.
+-                # Only short diagnostics use this class-coverage selection.
+-                witnesses = {}
+-                for i in range(len(dataset)):
+-                    labels = dataset.read_arrays(i)["label"]
+-                    for cls in (0,1):
+-                        if (labels == cls).any():
+-                            witnesses.setdefault(cls, i)
+-                    if len(witnesses) == 2:
+-                        break
+-                if len(witnesses) != 2:
+-                    raise ValueError(f"Cannot build a two-class SICKLE smoke split {s}")
+-                spread = np.linspace(0, len(dataset)-1, n, dtype=int).tolist()
+-                indices = list(dict.fromkeys([*witnesses.values(), *spread, *indices]))[:n]
+-            selected[s] = Subset(dataset, indices)
+-            ids[s] = [ids[s][i] for i in indices]
+-        sets = selected
+-        ids = {key: ids[key] for key in selected}
++        sets = {s: Subset(d, range(min(smoke, len(d)))) for s,d in sets.items() if s != "test"}
++        ids = {s:ids[s][:len(d)] for s,d in sets.items()}
+--- a/sickle/README.md
++++ b/sickle/README.md
+@@ -47 +47 @@
+-3. 以标准季节首月 1 日为第 1 天，跨年照常累计自然日，保留第 1 至 183 天。S1 日期来自文件名按下划线分隔后的第 5 段，S2 来自第 1 段或以 T 开头时的第 2 段。按日期排序，同日重复保留文件名顺序中的首个合格观测。筛除质量波段零值占比达到 25% 的帧，S1 用 VV，S2 统一用模型输入 B2 并在清单中计数。该版本的 B1 在部分图块存在粗分辨率边界零值，会将 129 个公开样本的全部 S2 时相滤掉。
++3. 以标准季节首月 1 日为第 1 天，跨年照常累计自然日，保留第 1 至 183 天。S1 日期来自文件名按下划线分隔后的第 5 段，S2 来自第 1 段或以 T 开头时的第 2 段。按日期排序，同日重复保留文件名顺序中的首个合格观测。筛除质量波段零值占比达到 25% 的帧，S1 用 VV，S2 优先 B1，缺失时用 B2 并在清单中计数。
+@@ -59,3 +59 @@
+-第一个命令构造训练和验证两个划分，第二个另含模拟测试划分，均标记为 `synthetic`。单元测试涵盖跨年日期、同日去重、低质量帧过滤、训练统计隔离、相邻地块屏蔽、掩码补齐、划分交叠、缓存损坏等情况。
+-
+-2026 年 12 月 15 日的独立版本使用公开的 1,937 个训练样本和 227 个验证样本。206 条测试记录的地块编号和掩码未公开，须选择 `--public-only`。S2 质量筛选用 B2。UTAE-SegMask 的 32 × 32 监督在有效像素中心计算 BCE 和 Dice，避免未标注邻居影响目标。RSFF 的注意力分数用 FP32。五种模型均用相同的 S1、S2、标签及划分。
++第一个命令构造训练和验证两个划分，第二个另含模拟测试划分，均标记为 `synthetic`。单元测试涵盖跨年日期、同日去重、低质量帧过滤、训练统计隔离、相邻地块屏蔽、掩码补齐、划分交叠、缓存损坏等情况。测试使用生成的数组和微型 GeoTIFF。真实 SICKLE 数据尚待获得授权后执行全量转换及验收。
+--- a/sickle/prepare.py
++++ b/sickle/prepare.py
+@@ -22,8 +21,0 @@
+-def as_integer(value):
+-    from decimal import Decimal
+-    v = Decimal(str(value).strip())
+-    if not v.is_finite() or v != v.to_integral_value():
+-        raise ValueError(f"Expected an integral value, got {value!r}")
+-    return int(v)
+-
+-
+@@ -33 +25 @@
+-    rows, counts, ids = [], Counter(), set()
++    rows = []
+@@ -40,8 +31,0 @@
+-            uid, split = as_integer(record["UNIQUE_ID"]), record["SPLIT"].strip().lower()
+-            if uid < 0 or uid in ids or split not in ("train", "val", "test"):
+-                raise ValueError(f"Bad UNIQUE_ID or split for {uid}")
+-            ids.add(uid)
+-            counts[split] += 1
+-            # Public test rows redact plot IDs and have no 10m masks.
+-            if public_only and split == "test" and not record["PLOT_ID"].strip():
+-                continue
+@@ -49,3 +33,3 @@
+-            day = date(as_integer(record["YEAR"]), MONTHS.index(season) + 1, 1)
+-            rows.append({"id": uid, "plot": as_integer(record["PLOT_ID"]),
+-                         "start": day.isoformat(), "split": split})
++            day = date(int(record["YEAR"]), MONTHS.index(season) + 1, 1)
++            rows.append({"id": int(record["UNIQUE_ID"]), "plot": int(record["PLOT_ID"]),
++                         "start": day.isoformat(), "split": record["SPLIT"].strip().lower()})
+@@ -54 +38,2 @@
+-              "csv_counts": dict(counts), "public_only": public_only}
++              "csv_counts": dict(Counter(r["split"] for r in rows)),
++              "public_only": public_only}
+@@ -130,4 +115,3 @@
+-            # Check the first model input at native scale, VV or 10 m B2.
+-            # B1 is not a model input and its coarse borders can blank a full season.
+-            first = bands[0]
+-            if sensor == "s2":
++            # The SICKLE reference tests the first native band before resizing.
++            first = "B1" if sensor == "s2" and "B1" in npz.files else bands[0]
++            if sensor == "s2" and first != "B1":
+--- a/train.py
++++ b/train.py
+@@ -90,4 +89,0 @@
+-        config["precision_policy"] = "fp32_qk_topk_softmax_v1"
+-    if a.dataset == "sickle" and a.method == "utae_segmask":
+-        config["loss"] = "MaskFormer full valid-pixel BCE/Dice + auxiliary CE"
+-    if a.dataset == "sickle" and a.method == "rsff":
+@@ -155,11 +151 @@
+-            # last is always atomically replaced, never modified in place.
+-            # Hard-link immutable snapshots where possible to keep peak disk usage bounded.
+-            if not best.exists() or not os.path.samefile(last, best):
+-                alias = best.with_suffix(".pt.link")
+-                try:
+-                    alias.unlink(missing_ok=True)
+-                    os.link(last, alias)
+-                    os.replace(alias, best)
+-                except OSError:
+-                    alias.unlink(missing_ok=True)
+-                    _snapshot(last, best)
++            _snapshot(last,best)
+@@ -232 +218 @@
+-        if a.method == "rsff" and a.dataset in ("ghana", "sickle"):
++        if a.method == "rsff" and a.dataset == "ghana":
+@@ -236,4 +221,0 @@
+-        if not a.smoke and a.dataset=="sickle":
+-            counts = [sum(row) for row in metrics["confusion_matrix"]]
+-            if counts != stats["pixel_counts"]["val"] or metrics["samples"] != stats["split_counts"]["val"]:
+-                raise ValueError("SICKLE validation coverage does not match the checked manifest")
+--- a/vendor/utae_segmask/mask2former/mask_criterion.py
++++ b/vendor/utae_segmask/mask2former/mask_criterion.py
+@@ -153,6 +152,0 @@
+-
+-        # SICKLE has sparse crop masks. Do not blend unlabelled neighbours into target points.
+-        if targets and "valid_pixels" in targets[0] and target_masks.shape[-2:] == (32, 32):
+-            from adapters.sparse_masks import sparse_mask_losses
+-            valid = torch.stack([t["valid_pixels"] for t in targets])[src_idx[0]]
+-            return sparse_mask_losses(src_masks, target_masks, valid, num_masks)

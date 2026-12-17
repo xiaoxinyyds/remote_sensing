@@ -1,0 +1,7 @@
+{
+  "best.pt": "443ee7e4d18c52835903bc13585a222b0efe1d75bceee3b8691bad3dea4cf08b",
+  "ckpt_epoch_0023.pt": "33680be7735326c495dda515e6d8f6cd8fff51980bced7c985bd96354884bc72",
+  "ckpt_epoch_0024.pt": "48adcbf10e5edea45db27e191552f71ac8a93999ff6b02491b2995e239b1d479",
+  "ckpt_epoch_0025.pt": "b0ec09ebd31d453f11247c3b3d2ef289f3ff0daf7c72dec4c5e00d37d4380656",
+  "last.pt": "b0ec09ebd31d453f11247c3b3d2ef289f3ff0daf7c72dec4c5e00d37d4380656"
+}

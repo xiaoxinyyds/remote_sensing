@@ -1,0 +1,422 @@
+{
+  "historical": {
+    "sources_relative_to": "remote_sensing/results",
+    "ghana_late_fusion": {
+      "source": "ghana_baseline/ghana_late_fusion_seed1_a10_20261214/{train.log,history.json,train_stats.json}",
+      "gpu": "NVIDIA A10",
+      "epochs": 25,
+      "best_epoch": 12,
+      "train_val_seconds_sum": 2273.5,
+      "median_epoch_seconds": 90.9,
+      "first_log_to_test_written_seconds": 2282,
+      "mean_frames_s1_s2_train": 85.91
+    },
+    "pastis_r_history": {
+      "source": "Each model folder, fold_1 to fold_5, history.json, elapsed_seconds per epoch",
+      "interpretation": "Training and validation elapsed hours per fold. Concurrent jobs overlap. These durations are not the wall time of the whole queue.",
+      "models": {
+        "oatf_v2/formal_fivefold/maestro_lr1e4": {
+          "epochs": [
+            88,
+            66,
+            67,
+            67,
+            58
+          ],
+          "train_val_hours": [
+            40.92,
+            31.48,
+            26.09,
+            28.69,
+            23.08
+          ]
+        },
+        "oatf_v2/formal_fivefold/ours": {
+          "epochs": [
+            95,
+            92,
+            66,
+            57,
+            51
+          ],
+          "train_val_hours": [
+            22.71,
+            22.12,
+            21.25,
+            14.08,
+            16.51
+          ]
+        },
+        "oatf_v2/formal_fivefold/utae_segmask": {
+          "epochs": [
+            63,
+            58,
+            76,
+            77,
+            51
+          ],
+          "train_val_hours": [
+            4.19,
+            4.47,
+            12.86,
+            13.65,
+            5.55
+          ]
+        },
+        "oatf_v21/formal_fivefold": {
+          "epochs": [
+            46,
+            57,
+            61,
+            58,
+            54
+          ],
+          "train_val_hours": [
+            8.4,
+            15.03,
+            11.11,
+            14.23,
+            10.0
+          ]
+        }
+      }
+    },
+    "pastis_anysat_base": {
+      "source": "oatf_v2/diagnostics/oatf_v2_deploy_20261129/{README.md,anysat_progress_snapshot.json,anysat_smoke_history.json,anysat_paused_train.log}",
+      "gpu_as_logged": "RTX 4080 SUPER 32 GB",
+      "native_resolution": 128,
+      "batch": 4,
+      "formal_fold_1_stopped_before_first_epoch_ended": true,
+      "snapshot_train_batches": 47,
+      "snapshot_train_seconds": 735.13,
+      "seconds_per_train_batch": 15.641,
+      "seconds_per_train_batch_1_to_123": 15.623,
+      "smoke_validation_batches": 2,
+      "seconds_per_validation_batch": 4.54,
+      "fold_train_val_test_counts": [
+        [
+          1455,
+          482,
+          496
+        ],
+        [
+          1450,
+          496,
+          487
+        ],
+        [
+          1452,
+          487,
+          494
+        ],
+        [
+          1465,
+          494,
+          474
+        ],
+        [
+          1477,
+          474,
+          482
+        ]
+      ],
+      "estimated_minutes_per_epoch_per_fold": [
+        104.0,
+        104.0,
+        103.9,
+        105.1,
+        105.5
+      ],
+      "estimated_five_fold_serial_hours_by_epochs_per_fold": {
+        "40": 348.3,
+        "55": 478.9,
+        "70": 609.5,
+        "100": 870.7
+      },
+      "estimation_method": "Each epoch is ceil(train/4) * time per training batch + ceil(val/4) * smoke time per validation batch. Assumes unchanged batch times and equal epoch count across folds. Excludes final test, setup and interruptions."
+    },
+    "pastis_rsff": {
+      "source": "oatf_v2/diagnostics/oatf_v2_deploy_20261129/gpu_acceptance_after_pause.json",
+      "historical_native128_batch4_cuda_check": "blocked",
+      "verified_epoch_seconds": null
+    },
+    "pastis_utae_segmask_a10": {
+      "source": "oatf_v2/diagnostics/oatf_current_status_20261201/a10_sustained_parallel_receipt.json",
+      "fold_3_serial_epoch_2_to_6_median_seconds": 400.8,
+      "fold_3_4_dual_median_seconds_per_epoch": [
+        631.3,
+        638.2
+      ],
+      "observed_aggregate_throughput_gain_percent": 26.3,
+      "caveat": "Historical comparison of two overlapping folds against an earlier serial sample for this model only."
+    },
+    "input_volume": {
+      "source": "../datasets/PASTIS-R/metadata.geojson, fold_1/split_patch_ids.json and Ghana train_stats.json",
+      "pastis_fold_1_mean_total_frames_train": 186.69,
+      "ghana_vs_pastis_fold_1_train_pixel_frames_ratio": 0.1787,
+      "caveat": "An input volume ratio is not a measured runtime ratio. It excludes padding, resampling, temporal pooling, and architecture-specific costs."
+    }
+  },
+  "ghana_64": {
+    "anysat": {
+      "method": "anysat",
+      "bs": 4,
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_MiB": 5849,
+      "train_s": [
+        5.2375882000196725,
+        17.36818389990367,
+        10.263477300060913,
+        10.364436200005002,
+        11.381541799986735
+      ],
+      "eval_s": [
+        3.254915300058201,
+        4.1199745000340044,
+        2.789085599943064
+      ],
+      "train_samples_per_second": 0.36619823723390355,
+      "eval_samples_per_second": 1.1806404017819996
+    },
+    "late_fusion": {
+      "method": "late_fusion",
+      "bs": 4,
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_MiB": 2092,
+      "train_s": [
+        0.38506000000052154,
+        0.5119110000086948,
+        0.35595009999815375,
+        0.34903809998650104,
+        0.3605104999151081
+      ],
+      "eval_s": [
+        0.08030569995753467,
+        0.10282969998661429,
+        0.07992809999268502
+      ],
+      "train_samples_per_second": 10.191240150575377,
+      "eval_samples_per_second": 45.61636260021403
+    },
+    "maestro": {
+      "method": "maestro",
+      "bs": 4,
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_MiB": 3057,
+      "train_s": [
+        1.574036700068973,
+        1.4521547000622377,
+        1.514659499982372,
+        1.5760002000024542,
+        1.4400686000008136
+      ],
+      "eval_s": [
+        0.2866989999311045,
+        0.288136100047268,
+        0.2918213000521064
+      ],
+      "train_samples_per_second": 2.6465809871832757,
+      "eval_samples_per_second": 13.846317871278606
+    },
+    "rsff": {
+      "method": "rsff",
+      "bs": 4,
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_MiB": 2259,
+      "train_s": [
+        0.952342199976556,
+        1.01769550004974,
+        1.019645499996841,
+        0.9199056000215933,
+        0.9625444000121206
+      ],
+      "eval_s": [
+        0.23852010001428425,
+        0.2386444000294432,
+        0.23586959997192025
+      ],
+      "train_samples_per_second": 4.104978082242626,
+      "eval_samples_per_second": 16.829489641149923
+    },
+    "utae_segmask": {
+      "method": "utae_segmask",
+      "bs": 4,
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_MiB": 1082,
+      "train_s": [
+        0.20508460002020001,
+        0.20115570002235472,
+        0.16704810003284365,
+        0.21889689995441586,
+        0.21416910004336387
+      ],
+      "eval_s": [
+        0.0552093000151217,
+        0.05922850000206381,
+        0.05508129997178912
+      ],
+      "train_samples_per_second": 19.87371446733445,
+      "eval_samples_per_second": 70.78848342623616
+    },
+    "v21": {
+      "method": "v21",
+      "bs": 4,
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_MiB": 2108,
+      "train_s": [
+        0.33732229995075613,
+        0.5339247999945655,
+        0.3733301000902429,
+        0.3550275999587029,
+        0.36797300004400313
+      ],
+      "eval_s": [
+        0.08767590008210391,
+        0.10718259995337576,
+        0.08629709994420409
+      ],
+      "train_samples_per_second": 10.164782302184435,
+      "eval_samples_per_second": 42.6809923077012
+    }
+  },
+  "sickle_synthetic_32": {
+    "anysat": {
+      "method": "anysat",
+      "bs": 4,
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_MiB": 1915,
+      "train_s": [
+        0.7781694999430329,
+        0.8164258999750018,
+        0.9141198999714106,
+        0.7921993000200018,
+        0.8349164000246674
+      ],
+      "eval_s": [
+        0.15764439990743995,
+        0.1563738000113517,
+        0.15732210001442581
+      ],
+      "train_samples_per_second": 4.8357875358830205,
+      "eval_samples_per_second": 25.459312521548096
+    },
+    "maestro": {
+      "method": "maestro",
+      "bs": 4,
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_MiB": 2919,
+      "train_s": [
+        0.3710146000375971,
+        0.3735164999961853,
+        0.3722820000257343,
+        0.37019529996905476,
+        0.37000840005930513
+      ],
+      "eval_s": [
+        0.07723089994397014,
+        0.0757816000841558,
+        0.0764012000290677
+      ],
+      "train_samples_per_second": 10.769961800589833,
+      "eval_samples_per_second": 52.30725103604693
+    },
+    "rsff": {
+      "method": "rsff",
+      "bs": 4,
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_MiB": 577,
+      "train_s": [
+        0.42194339993875474,
+        0.4181961000431329,
+        0.3788142999401316,
+        0.37258600001223385,
+        0.3870791000081226
+      ],
+      "eval_s": [
+        0.08355119999032468,
+        0.0797835000557825,
+        0.07916710001882166
+      ],
+      "train_samples_per_second": 10.108060728916756,
+      "eval_samples_per_second": 49.48416876405474
+    },
+    "utae_segmask": {
+      "method": "utae_segmask",
+      "bs": 4,
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_MiB": 266,
+      "train_s": [
+        0.11671149998437613,
+        0.10042350005824119,
+        0.10040740005206317,
+        0.10569780005607754,
+        0.09942789992783219
+      ],
+      "eval_s": [
+        0.02269679994788021,
+        0.023744700010865927,
+        0.023294599959626794
+      ],
+      "train_samples_per_second": 38.26520118023795,
+      "eval_samples_per_second": 172.07730306177385
+    },
+    "v21": {
+      "method": "v21",
+      "bs": 4,
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "peak_MiB": 208,
+      "train_s": [
+        0.10150330001488328,
+        0.10039579996373504,
+        0.10787459998391569,
+        0.10354290006216615,
+        0.10175559995695949
+      ],
+      "eval_s": [
+        0.028103700024075806,
+        0.02773279999382794,
+        0.027698500081896782
+      ],
+      "train_samples_per_second": 38.829507786893075,
+      "eval_samples_per_second": 143.65236111406497
+    }
+  },
+  "pastis_rsff_128_b1": {
+    "times": {
+      "True": [
+        0.8769754000240937,
+        1.0622181000653654,
+        1.0750809999881312
+      ],
+      "False": [
+        0.30005129997152835,
+        0.3027844000607729,
+        0.24045869999099523
+      ]
+    },
+    "peak_MiB": 5185,
+    "bs": 1,
+    "device": "NVIDIA GeForce RTX 5060 Laptop GPU"
+  },
+  "pastis_anysat_base_128_b1_row4": {
+    "times": {
+      "True": [
+        9.747742499923334,
+        9.794271800084971
+      ],
+      "False": [
+        2.5138703000266105,
+        2.8025504000252113
+      ]
+    },
+    "peak_MiB": 4267,
+    "bs": 1,
+    "device": "NVIDIA GeForce RTX 5060 Laptop GPU"
+  },
+  "measurement_notes": [
+    "Each local GPU batch was timed after synchronization with data in memory. Excludes model startup, first warm-up, data loading and checkpoint writes. Training included backward and optimizer; timing proxy used plain CE except native UTAE loss. Evaluation was forward only on training inputs.",
+    "Ghana used 24 training tiles (six groups of four), SICKLE generated 24 examples at 15 radar and 24 optical dates without padding. Times exclude one warm-up, then five train and three eval batches.",
+    "PASTIS-R fold 1 real 128x128 training inputs at batch 1. RSFF three timed training and three eval batches. AnySat Base row_chunk 16 exceeded the local 5.4 GiB allocator cap. row_chunk 4 gave two timed batches in each mode. Neither replaces the formal batch-4 check.",
+    "No benchmark produced any paper scores. See README for ETA assumptions and omissions."
+  ]
+}

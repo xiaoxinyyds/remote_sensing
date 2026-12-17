@@ -20,3 +20,14 @@
 /outputs/
 /code/ghana_baseline/outputs/
 /code/ghana_baseline/cache/
+/code/oatf_next/vendor/utae_segmask/models/*.py
+/code/oatf_next/vendor/utae_segmask/mask2former/*.py
+!/code/oatf_next/vendor/utae_segmask/mask2former/point_ops.py
+/code/oatf_next/runs/
+/code/oatf_next/cache/
+/code/runs/
+/code/PASTIS-R/
+/Pastis-R/
+*.tar.zst.part*
+*.ms-partial
+*.pt.partial

@@ -1,0 +1,228 @@
+{
+  "protocol_id": "oatf_pastis_r_v1_1",
+  "created_date": "2026-11-08",
+  "stage": "data_ready_training_requires_memory_preflight",
+  "data": {
+    "name": "PASTIS-R",
+    "metadata_sha256": "be94205b3bfbdb439b26fb2fd68705691fbfc308901807bf474018eda0e0c748",
+    "expected_patch_count": 2433,
+    "modalities": [
+      "S2",
+      "S1A",
+      "S1D"
+    ],
+    "channels": {
+      "S2": 10,
+      "S1A": 3,
+      "S1D": 3
+    },
+    "reference_date": "2018-09-01",
+    "spatial_size": 128,
+    "temporal_sampling": "all_original_observations",
+    "date_order": "stable_sort_dates_and_frames_together_keep_duplicates",
+    "interpolation": "none",
+    "cache_arrays": false,
+    "channel_transform": "none_keep_all_stored_channels"
+  },
+  "labels": {
+    "semantic_layer": 0,
+    "valid_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "background_id": 0,
+    "raw_void_id": 19,
+    "ignore_index": -100,
+    "num_classes": 19
+  },
+  "splits": {
+    "1": {
+      "train": [
+        1,
+        2,
+        3
+      ],
+      "val": [
+        4
+      ],
+      "test": [
+        5
+      ]
+    },
+    "2": {
+      "train": [
+        2,
+        3,
+        4
+      ],
+      "val": [
+        5
+      ],
+      "test": [
+        1
+      ]
+    },
+    "3": {
+      "train": [
+        3,
+        4,
+        5
+      ],
+      "val": [
+        1
+      ],
+      "test": [
+        2
+      ]
+    },
+    "4": {
+      "train": [
+        4,
+        5,
+        1
+      ],
+      "val": [
+        2
+      ],
+      "test": [
+        3
+      ]
+    },
+    "5": {
+      "train": [
+        5,
+        1,
+        2
+      ],
+      "val": [
+        3
+      ],
+      "test": [
+        4
+      ]
+    }
+  },
+  "normalization": {
+    "method": "train_only_population",
+    "weighting": "each_original_pixel_in_each_timestep_equal_per_channel",
+    "ddof": 0,
+    "accumulator_dtype": "float64",
+    "fit_before_synthetic_missingness": true,
+    "use_official_norm_files": false,
+    "minimum_std": 1e-08,
+    "nonfinite_policy": "raise"
+  },
+  "batching": {
+    "image_dtype": "float32",
+    "date_dtype": "int64_days",
+    "label_dtype": "int64",
+    "image_pad_value": 0.0,
+    "date_pad_value": 0,
+    "valid_mask_true_means": "real_sequence_position",
+    "attention_key_padding_mask": "logical_not_valid_mask",
+    "cloud_mask": "not_available_do_not_invent",
+    "modalities_order": [
+      "S2",
+      "S1A",
+      "S1D"
+    ]
+  },
+  "training": {
+    "baseline_ids": [
+      "B0-unified",
+      "B1-late"
+    ],
+    "epochs": 100,
+    "batch_size": 4,
+    "gradient_accumulation_steps": 1,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "weight_decay": 0.0,
+    "scheduler": "none",
+    "loss": "CrossEntropyLoss_ignore_-100_no_class_weights",
+    "amp": "cuda_float16_GradScaler_for_all_candidates",
+    "spatial_augmentation": "none",
+    "synthetic_missingness": "none_for_initial_normal_observation_baselines",
+    "shuffle": true,
+    "drop_last": false,
+    "seed": 1,
+    "reinitialize_seed_per_experiment_fold": true,
+    "initialization": "from_scratch_same_rule_no_legacy_checkpoint",
+    "early_stopping": false,
+    "validate_every_epochs": 1,
+    "checkpoint_selection": "max_val_miou_ties_keep_earliest",
+    "validation_shuffle": false,
+    "validation_drop_last": false,
+    "test_shuffle": false,
+    "test_drop_last": false,
+    "num_workers_local": 0,
+    "num_workers_server_start": 2,
+    "memory_preflight_required": true,
+    "if_memory_preflight_fails": "new_protocol_version_and_rebuild_all_comparable_baselines"
+  },
+  "evaluation": {
+    "filter": "only_ground_truth_ignore_index",
+    "confusion_matrix": "19x19_rows_ground_truth_columns_prediction_int64",
+    "absent_union_policy": "exclude_zero_union_classes_report_count",
+    "metrics": [
+      "mIoU",
+      "OA",
+      "per_class_IoU",
+      "macro_F1"
+    ],
+    "five_fold_primary": "sum_confusion_matrices_then_compute_metrics",
+    "five_fold_secondary": "arithmetic_mean_and_sample_std_of_fold_miou",
+    "no_test_tuning": true,
+    "save": [
+      "resolved_config",
+      "protocol_sha256",
+      "split_patch_ids",
+      "normalization",
+      "seed",
+      "environment",
+      "best_epoch",
+      "confusion_matrix",
+      "predictions",
+      "sample_count"
+    ]
+  },
+  "future_missingness_contract": {
+    "implemented_in_this_milestone": false,
+    "initial_scenarios": [
+      "none",
+      "random_drop",
+      "block_drop_30_days",
+      "optical_missing"
+    ],
+    "validation_test_identity": [
+      "experiment_fold",
+      "patch_id",
+      "scenario",
+      "seed"
+    ],
+    "interval_convention": "half_open_start_inclusive_end_exclusive_real_calendar_days",
+    "freeze_evaluation_manifests_before_model_comparison": true
+  }
+}

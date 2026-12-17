@@ -1,8 +1,10 @@
 """Recompute the class and pixel metrics of archived JSON result matrices."""
 from collections import Counter
+import csv
 import json
 import math
 from pathlib import Path
+import runpy
 
 
 ROOT = Path(__file__).resolve().parents[1] / 'results'
@@ -103,6 +105,70 @@ def check_ghana():
         raise ValueError('Inconsistent Ghana checkpoint selection')
 
 
+def check_fixed_splits():
+    """Verify each new run against the training protocol, selection and public CSV."""
+    project = ROOT.parent / 'code' / 'oatf_next'
+    summary = runpy.run_path(str(project / 'summarize.py'))
+    versions = runpy.run_path(str(project / 'restore_sources.py'))['EXPECTED']
+    directory = ROOT / 'oatf_next'
+    with (directory / 'metrics.csv').open(encoding='utf8', newline='') as stream:
+        rows = list(csv.DictReader(stream))
+    by_id = {(r['dataset'], r['method']): r for r in rows}
+    expected = {(ds, m) for ds in ('ghana', 'sickle') for m in summary['METHODS']}
+    if set(by_id) != expected or len(rows) != len(expected):
+        raise ValueError('Missing or duplicate fixed-split runs')
+    for dataset, split, metric, n, samples, pixels in (
+            ('ghana', 'test', 'miou', 4, 323, 59256),
+            ('sickle', 'val', 'paddy_iou', 2, 227, 9860)):
+        inputs = set()
+        for method in summary['METHODS']:
+            row = by_id[dataset, method]
+            folder = directory / dataset / method / 'seed_1'
+            name = 'test_results.json' if split == 'test' else 'validation_results.json'
+            report = json.loads((folder / name).read_bytes())
+            result = summary['single_run'](folder, dataset, method, 1, split)
+            inputs.add(result['data'])
+            cfg, scores = report['config'], report['metrics']
+            version = 'ghana-rsff' if (dataset, method) == ('ghana', 'rsff') else dataset
+            if cfg['code_sha256'] != versions[version]:
+                raise ValueError(f'{folder}: incorrect training revision')
+            if version == 'ghana-rsff':
+                migration = json.loads((folder / 'migration.json').read_bytes())
+                if (migration['parent'] != versions['ghana'] or migration['fixed'] != versions[version]
+                        or migration['cursor']['step'] != 500 or cfg['precision_policy'] != 'fp32_qk_topk_softmax_v1'):
+                    raise ValueError('Inconsistent Ghana RSFF migration')
+            matrix = scores['confusion_matrix']
+            pooled = {key: 100 * scores[key.lower()] for key in ('mIoU', 'OA', 'macro_F1')}
+            if not (len(matrix) == n and scores['samples'] == samples and scores['valid_pixels'] == pixels
+                    and check({'confusion_matrix': matrix, 'metrics': pooled}, folder)):
+                raise ValueError(f'{folder}: unexpected coverage')
+            for i, values in enumerate(matrix):
+                item = scores['per_class'][str(i)]
+                actual, predicted = sum(values), sum(r[i] for r in matrix)
+                if not (actual == item['support_true'] and predicted == item['support_pred']
+                        and math.isclose(item['iou'], values[i] / (actual + predicted - values[i]))
+                        and math.isclose(item['f1'], 2 * values[i] / (actual + predicted))):
+                    raise ValueError(f'{folder}: invalid class {i}')
+            hashes = json.loads((folder / 'checkpoint_sha256.json').read_bytes())
+            end = report['epochs']
+            keep = 3 if dataset == 'ghana' or method in ('anysat', 'rsff', 'maestro') else 2
+            names = {'best.pt', 'last.pt'} | {f'ckpt_epoch_{e:04d}.pt' for e in range(end-keep+1, end+1)}
+            if not (set(hashes) == names and all(summary['valid_sha'](v) for v in hashes.values())
+                    and hashes['best.pt'] == report['best_sha256']
+                    and hashes['last.pt'] == hashes[f'ckpt_epoch_{end:04d}.pt']):
+                raise ValueError(f'{folder}: checkpoint manifest mismatch')
+            fields = dict(seed=1, split=split, metric=metric, epochs=end, best_epoch=report['best']['epoch'],
+                          samples=samples, valid_pixels=pixels, report=(folder / name).relative_to(directory).as_posix(),
+                          code_sha256=cfg['code_sha256'], best_sha256=hashes['best.pt'])
+            if any(row[k] != str(v) for k, v in fields.items()) or any(
+                    not math.isclose(float(row[k]), v, rel_tol=0, abs_tol=1e-12) for k, v in
+                    [('score', result['percent'] / 100), ('oa', scores['oa']), ('macro_f1', scores['macro_f1'])]):
+                raise ValueError(f'{folder}: metrics.csv differs from report')
+        if len(inputs) != 1:
+            raise ValueError(f'{dataset}: runs do not share the same inputs')
+    return len(rows)
+
+
 def main():
     formal = ROOT / 'formal_fivefold'
     reference = formal / 'oatf_v21'
@@ -125,6 +191,7 @@ def main():
                 counts['scenario in summary'] += 1
     if sum(counts.values()) < 131:
         raise ValueError('The published result matrices are incomplete')
+    counts['Ghana and SICKLE seed-1 reports'] = check_fixed_splits()
     print(json.dumps({'verified_matrix_records': sum(counts.values()), 'by_file_type': counts}, indent=2))
 
 

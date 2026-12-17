@@ -1,0 +1,91 @@
+{
+ "complete": true,
+ "formal": true,
+ "evaluation_split": "val",
+ "config": {
+  "dataset": "sickle",
+  "method": "anysat",
+  "seed": 1,
+  "smoke": false,
+  "epochs": 60,
+  "batch_size": 4,
+  "chunk": 32,
+  "amp": true,
+  "min_epochs": 25,
+  "patience": 12,
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "protocol": {
+   "channels": {
+    "s1": 2,
+    "s2": 10
+   },
+   "classes": 2,
+   "window": [
+    1,
+    183
+   ],
+   "side": 32,
+   "split_sha256": "81a634148ff8e6db3d354d445d424d1607483a997d6278a513c087155d16312e",
+   "stats_sha256": "f855a7f02b5bf3aa2f4d58f0867140f392b4460436d0f83606cca8d90b1d0f7d",
+   "class_counts": [
+    37677,
+    22626
+   ],
+   "target": "paddy_iou",
+   "source_kind": "official",
+   "counts": {
+    "train": 1937,
+    "val": 227
+   }
+  },
+  "code_sha256": "da2f14a1abbd7fa73e4f6a02442e7cadadb6a299ab044a2935157509b36dec4c",
+  "optimizer": "AdamW",
+  "loss": "weighted CE"
+ },
+ "best": {
+  "epoch": 16,
+  "score": 0.6921022510492179
+ },
+ "best_sha256": "ceca03d46d76b26cce252e389c0c9bfbdd378c0e7b729fe77463c52dc42489e5",
+ "stop": "early_stopping",
+ "epochs": 28,
+ "metrics": {
+  "oa": 0.9181541582150101,
+  "macro_f1": 0.8826207358940005,
+  "miou": 0.7959019830935873,
+  "classes_averaged": [
+   0,
+   1
+  ],
+  "valid_pixels": 9860,
+  "per_class": {
+   "0": {
+    "iou": 0.8997017151379567,
+    "f1": 0.9472031403336605,
+    "support_true": 7518,
+    "support_pred": 7767
+   },
+   "1": {
+    "iou": 0.6921022510492179,
+    "f1": 0.8180383314543405,
+    "support_true": 2342,
+    "support_pred": 2093
+   }
+  },
+  "confusion_matrix": [
+   [
+    7239,
+    279
+   ],
+   [
+    528,
+    1814
+   ]
+  ],
+  "samples": 227,
+  "paddy_iou": 0.6921022510492179
+ },
+ "device": "NVIDIA GeForce RTX 4080",
+ "torch": "2.12.1+cu130"
+}

@@ -1,0 +1,124 @@
+{
+ "complete": true,
+ "formal": true,
+ "evaluation_split": "test",
+ "config": {
+  "dataset": "ghana",
+  "method": "rsff",
+  "seed": 1,
+  "smoke": false,
+  "epochs": 60,
+  "batch_size": 4,
+  "chunk": 32,
+  "amp": true,
+  "min_epochs": 25,
+  "patience": 12,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "protocol": {
+   "channels": {
+    "s1": 3,
+    "s2": 10
+   },
+   "classes": 4,
+   "window": [
+    0,
+    365
+   ],
+   "side": 64,
+   "split_sha256": "43e38c69bc8cbc431ba10b7a02f04075db2c08d6dbd571211046b97b0e69065a",
+   "stats_sha256": "a3ed461402403dc87d090a02cb4d0c76ed4d0d1a6cacb46eb3eb769ebf452787",
+   "class_counts": [
+    76787,
+    254040,
+    74721,
+    53804
+   ],
+   "target": "miou",
+   "source_kind": "official",
+   "counts": {
+    "train": 2260,
+    "val": 298,
+    "test": 323
+   }
+  },
+  "code_sha256": "a89b52b033ce90ab830dfd355ce85a3b78584bb8e34be81510c8ca59584531ac",
+  "optimizer": "AdamW",
+  "loss": "weighted CE",
+  "precision_policy": "fp32_qk_topk_softmax_v1"
+ },
+ "best": {
+  "epoch": 27,
+  "score": 0.4133386470118174
+ },
+ "best_sha256": "827850c70659fab568c0f91684fefadb78d032eebadf6049f2ecf8f1b79f0574",
+ "stop": "early_stopping",
+ "epochs": 39,
+ "metrics": {
+  "oa": 0.6412008910490077,
+  "macro_f1": 0.6227811465376722,
+  "miou": 0.4673679865552075,
+  "classes_averaged": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "valid_pixels": 59256,
+  "per_class": {
+   "0": {
+    "iou": 0.2812705810831349,
+    "f1": 0.4390494642362896,
+    "support_true": 9844,
+    "support_pred": 15447
+   },
+   "1": {
+    "iou": 0.534418592875769,
+    "f1": 0.6965747096092925,
+    "support_true": 32694,
+    "support_pred": 27914
+   },
+   "2": {
+    "iou": 0.6747489369401972,
+    "f1": 0.8057911512073902,
+    "support_true": 9882,
+    "support_pred": 8629
+   },
+   "3": {
+    "iou": 0.3790338353217289,
+    "f1": 0.5497092610977167,
+    "support_true": 6836,
+    "support_pred": 7266
+   }
+  },
+  "confusion_matrix": [
+   [
+    5552,
+    3241,
+    103,
+    948
+   ],
+   [
+    8409,
+    21109,
+    977,
+    2199
+   ],
+   [
+    547,
+    1634,
+    7458,
+    243
+   ],
+   [
+    939,
+    1930,
+    91,
+    3876
+   ]
+  ],
+  "samples": 323
+ },
+ "device": "NVIDIA A10",
+ "torch": "2.7.1+cu126"
+}

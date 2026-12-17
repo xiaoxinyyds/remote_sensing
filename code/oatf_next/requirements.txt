@@ -1,0 +1,5 @@
+# Tested with Python 3.11.9 and torch 2.7.0+cu128. Install the correct GPU wheel first.
+torch>=2.7,<3
+numpy>=1.26.4,<2
+scipy>=1.13,<2
+# For preparing raw SICKLE masks and running raster tests, also install rasterio>=1.4,<2.

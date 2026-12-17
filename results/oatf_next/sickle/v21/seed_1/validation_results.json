@@ -1,0 +1,91 @@
+{
+ "complete": true,
+ "formal": true,
+ "evaluation_split": "val",
+ "config": {
+  "dataset": "sickle",
+  "method": "v21",
+  "seed": 1,
+  "smoke": false,
+  "epochs": 60,
+  "batch_size": 4,
+  "chunk": 32,
+  "amp": true,
+  "min_epochs": 25,
+  "patience": 12,
+  "lr": 0.0005,
+  "weight_decay": 0.0001,
+  "protocol": {
+   "channels": {
+    "s1": 2,
+    "s2": 10
+   },
+   "classes": 2,
+   "window": [
+    1,
+    183
+   ],
+   "side": 32,
+   "split_sha256": "81a634148ff8e6db3d354d445d424d1607483a997d6278a513c087155d16312e",
+   "stats_sha256": "f855a7f02b5bf3aa2f4d58f0867140f392b4460436d0f83606cca8d90b1d0f7d",
+   "class_counts": [
+    37677,
+    22626
+   ],
+   "target": "paddy_iou",
+   "source_kind": "official",
+   "counts": {
+    "train": 1937,
+    "val": 227
+   }
+  },
+  "code_sha256": "da2f14a1abbd7fa73e4f6a02442e7cadadb6a299ab044a2935157509b36dec4c",
+  "optimizer": "AdamW",
+  "loss": "weighted CE + 0.5 Dice"
+ },
+ "best": {
+  "epoch": 5,
+  "score": 0.74
+ },
+ "best_sha256": "afb69653a493f86f76e4d62b0df9455359a40d5e6be6e9f55650a1ee2bcd6737",
+ "stop": "early_stopping",
+ "epochs": 25,
+ "metrics": {
+  "oa": 0.9261663286004057,
+  "macro_f1": 0.9007722701149425,
+  "miou": 0.8232614278376991,
+  "classes_averaged": [
+   0,
+   1
+  ],
+  "valid_pixels": 9860,
+  "per_class": {
+   "0": {
+    "iou": 0.906522855675398,
+    "f1": 0.9509698275862069,
+    "support_true": 7518,
+    "support_pred": 7330
+   },
+   "1": {
+    "iou": 0.74,
+    "f1": 0.8505747126436781,
+    "support_true": 2342,
+    "support_pred": 2530
+   }
+  },
+  "confusion_matrix": [
+   [
+    7060,
+    458
+   ],
+   [
+    270,
+    2072
+   ]
+  ],
+  "samples": 227,
+  "paddy_iou": 0.74
+ },
+ "device": "NVIDIA A10",
+ "torch": "2.7.1+cu126"
+}

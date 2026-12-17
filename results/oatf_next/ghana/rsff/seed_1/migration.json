@@ -1,0 +1,42 @@
+{
+  "parent": "ebf4d6fa45abfa29a05e20dea8a9ce446814656b548ecd3806ae48686b68868f",
+  "fixed": "a89b52b033ce90ab830dfd355ce85a3b78584bb8e34be81510c8ca59584531ac",
+  "source": {
+    "best.pt": "b58484ee55ad8b1deb0a8d3e7222c488f53a8769cdfda4c1646fd96ff9e33bf0",
+    "ckpt_epoch_0001.pt": "0793071c16e58e5ec9f29eab42f40df854716d79ab5f5840aa41dbc84102d13b",
+    "ckpt_epoch_0002.pt": "dcba1b04a84026cd86890c5340bcb741bceea5539853a215fa11ac7dc7d70996",
+    "ckpt_epoch_0003.pt": "b58484ee55ad8b1deb0a8d3e7222c488f53a8769cdfda4c1646fd96ff9e33bf0",
+    "config.json": "91c9382008fa15dce5eca2948db0b90946d43761ad14e57df8f3ee69ffc2eb54",
+    "history.json": "a02871059043e750583114f84a8116eea4c5ff9ced4e540162e62336f181e803",
+    "last.pt": "2b937bf733d293af06c1c43b748cacf9bd2148b9f19c6f1de86657f940f2d426",
+    "split_ids.json": "ee1313495166b5e7a4c5f194f8eb632c1d51343ebfd33f1b516bda2c7c511b31",
+    "train.log": "c299cb0a23c1a5c7da42b6e5a5b8bd060a6e6446dfdea1c66164491708f86534",
+    "train_stats.json": "0c5564c6be6776095ac4e53794387bb6c44197f3e9feeba636ac81dcda3016cf"
+  },
+  "new_sha256": {
+    "best.pt": "447002454646ec24dfb2a3fd1a7a147fa7702d65a6c530bac64437f290ebc6ae",
+    "ckpt_epoch_0001.pt": "c33f2aa93163753071bdd1e46e56e2aa8d0047f961b983b39ed7acfb3e24a4e1",
+    "ckpt_epoch_0002.pt": "7851429fb758629acd49df4d87254d106825b87ff4b96154d7ca80e79f153619",
+    "ckpt_epoch_0003.pt": "6c80d01191ec5fbca70f826aee1bbb12b11c0487a0c831992b23079c8cad6778",
+    "config.json": "75f2d7f370d9d4fc90a84727062eaa82b66f1b4463cb905307f8c959f62f9325",
+    "history.json": "a02871059043e750583114f84a8116eea4c5ff9ced4e540162e62336f181e803",
+    "last.pt": "478d311bd84a0cdcbba56c6c6d59ef236a72a17b859b0bfa3100f7b8828dac60",
+    "split_ids.json": "ee1313495166b5e7a4c5f194f8eb632c1d51343ebfd33f1b516bda2c7c511b31",
+    "train.log": "c299cb0a23c1a5c7da42b6e5a5b8bd060a6e6446dfdea1c66164491708f86534",
+    "train_stats.json": "0c5564c6be6776095ac4e53794387bb6c44197f3e9feeba636ac81dcda3016cf"
+  },
+  "note": "Through epoch 4 step 500 the parent implementation was used. Only config metadata was migrated. All non-config fields were compared after reloading.",
+  "cursor": {
+    "updates": 500,
+    "sum": 524704.6635190845,
+    "pixels": 407385,
+    "samples": 2000,
+    "step": 500,
+    "seconds": 329.7946881120006
+  },
+  "best": {
+    "epoch": 3,
+    "score": 0.15922539914324063
+  },
+  "scale": 128.0
+}

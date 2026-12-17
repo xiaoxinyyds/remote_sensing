@@ -1,0 +1,123 @@
+{
+ "complete": true,
+ "formal": true,
+ "evaluation_split": "test",
+ "config": {
+  "dataset": "ghana",
+  "method": "maestro",
+  "seed": 1,
+  "smoke": false,
+  "epochs": 60,
+  "batch_size": 4,
+  "chunk": 32,
+  "amp": true,
+  "min_epochs": 25,
+  "patience": 12,
+  "lr": 0.0001,
+  "weight_decay": 0.0001,
+  "protocol": {
+   "channels": {
+    "s1": 3,
+    "s2": 10
+   },
+   "classes": 4,
+   "window": [
+    0,
+    365
+   ],
+   "side": 64,
+   "split_sha256": "43e38c69bc8cbc431ba10b7a02f04075db2c08d6dbd571211046b97b0e69065a",
+   "stats_sha256": "a3ed461402403dc87d090a02cb4d0c76ed4d0d1a6cacb46eb3eb769ebf452787",
+   "class_counts": [
+    76787,
+    254040,
+    74721,
+    53804
+   ],
+   "target": "miou",
+   "source_kind": "official",
+   "counts": {
+    "train": 2260,
+    "val": 298,
+    "test": 323
+   }
+  },
+  "code_sha256": "ebf4d6fa45abfa29a05e20dea8a9ce446814656b548ecd3806ae48686b68868f",
+  "optimizer": "AdamW",
+  "loss": "weighted CE"
+ },
+ "best": {
+  "epoch": 25,
+  "score": 0.14348119784274374
+ },
+ "best_sha256": "d730aba6d187c7d9c03298b6740bbfe4bfb3949e353f5f60621d09708ab3048e",
+ "stop": "early_stopping",
+ "epochs": 37,
+ "metrics": {
+  "oa": 0.5528554070473876,
+  "macro_f1": 0.18711202745293284,
+  "miou": 0.14264221456786078,
+  "classes_averaged": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "valid_pixels": 59256,
+  "per_class": {
+   "0": {
+    "iou": 0.01915939412177751,
+    "f1": 0.037598425196850395,
+    "support_true": 9844,
+    "support_pred": 316
+   },
+   "1": {
+    "iou": 0.5514094641496656,
+    "f1": 0.710849684614881,
+    "support_true": 32694,
+    "support_pred": 58940
+   },
+   "2": {
+    "iou": 0.0,
+    "f1": 0.0,
+    "support_true": 9882,
+    "support_pred": 0
+   },
+   "3": {
+    "iou": 0.0,
+    "f1": 0.0,
+    "support_true": 6836,
+    "support_pred": 0
+   }
+  },
+  "confusion_matrix": [
+   [
+    191,
+    9653,
+    0,
+    0
+   ],
+   [
+    125,
+    32569,
+    0,
+    0
+   ],
+   [
+    0,
+    9882,
+    0,
+    0
+   ],
+   [
+    0,
+    6836,
+    0,
+    0
+   ]
+  ],
+  "samples": 323
+ },
+ "device": "NVIDIA A10",
+ "torch": "2.7.1+cu126"
+}
